@@ -200,7 +200,7 @@ test('Release 2: photo heroes, image-only industry gallery, no loader, CSS page 
   }
   const home = read('index.html');
   const gallery = /<div class="industry-gallery">([\s\S]*?)\n {6}<\/div>/.exec(home)[1];
-  assert.equal((gallery.match(/<figure class="industry-tile/g) || []).length, 6);
+  assert.equal((gallery.match(/<figure class="industry-tile/g) || []).length, 12);
   assert.equal(/<a\b/.test(gallery), false, 'gallery tiles are not links');
   assert.equal(/<a class="float-card/.test(home), false, 'hero cards are not links');
   for (const src of gallery.match(/assets\/images\/projects\/[a-z-]+(?:-720)?\.webp/g)) assert.ok(existsSync(root + src), src);

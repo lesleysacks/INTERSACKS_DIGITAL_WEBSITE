@@ -435,7 +435,7 @@ const homepage = await evaluate(`(() => ({
   heroCardLinks: document.querySelectorAll('.hero-stage a').length,
   capabilityCount: document.querySelectorAll('.capabilities-grid article').length
 }))()`);
-assert(homepage.industries.join('|') === 'Guesthouses & B&Bs|Farm stays & self-catering|Dental practices|Medical & after-hours clinics|Trades & services|Shops & food', `Homepage gallery shows one image per industry: ${homepage.industries.join('|')}`);
+assert(homepage.industries.join('|') === 'Guesthouses & B&Bs|Farm stays & self-catering|Dental practices|Medical & after-hours clinics|Trades & services|Shops & food|Hair & beauty salons|Restaurants & cafés|Mechanics & auto|Wedding & event venues|Fitness & wellness studios|Estate agents & property', `Homepage gallery shows one image per industry: ${homepage.industries.join('|')}`);
 assert(homepage.galleryLinks === 0 && homepage.heroCardLinks === 0, 'Homepage gallery and hero cards are images only, without links');
 assert(homepage.galleryImagesOk, 'Every gallery image has alt text and a responsive srcset');
 assert(!/Generative A\.I|Northstar|Arch Studio|Field Notes Co\.|Sarah M\.|Daniel R\.|Mia K\.|Client notes/i.test(homepage.text), 'Homepage contains no Generative A.I card and no invented testimonials');
@@ -455,17 +455,17 @@ const workContent = await evaluate(`(() => {
     jobCardImage: document.querySelector('img[src="assets/images/projects/job-card-generator.webp"]')?.getAttribute('alt'),
     orderBuilderLink: document.querySelector('a[href="assets/whatsapp_order_builder.html"]')?.textContent.trim(),
     orderBuilderImage: document.querySelector('img[src="assets/images/projects/whatsapp-order-builder.webp"]')?.getAttribute('alt'),
-    wonderAlt: document.querySelector('img[src$="wondercubs-studio.webp"]').alt,
+    stickyLive: document.querySelector('.case-study a[href="demos/sticky-notes/index.html"]')?.textContent.trim(),
     text: document.body.innerText,
     externalLinksValid: [...document.querySelectorAll('a[href^="http"]')].every((link) => link.target === '_blank' && link.relList.contains('noopener') && link.relList.contains('noreferrer'))
   };
 })()`);
-assert(workContent.featured.join('|') === 'Sticky Notes Capstone|WonderCubs Studio — In Development', 'Featured Work no longer includes Generative A.I and keeps the specified order and status');
+assert(workContent.featured.join('|') === 'Sticky Notes', 'Featured Work shows only the live Sticky Notes app (no Generative A.I or WonderCubs)');
 assert(workContent.recent.join('|') === 'Summit Ridge Guest Farm & Spa|Maple Lane Guesthouse|Vineyard Family Dentistry|Bright Smile Dental Studio|Sparkle & Co. Cleaning|CoolFlow Air|Corner Cellar|Evergreen Memorial Services', 'Demo websites list two guesthouse and two dentist demos first, then one per other industry, all under fictional names');
 assert(workContent.software.join('|') === 'Invoice Generator|Quote Generator|Job Card Generator|WhatsApp Order Builder', 'Software & Automation contains all four working browser tools in order');
 assert(workContent.jobCardLink === 'Open Live Tool ↗' && /Job Card Generator/.test(workContent.jobCardImage), 'Job Card Work card uses the correct local tool link and meaningful screenshot alt text');
 assert(workContent.orderBuilderLink === 'Open Live Tool ↗' && /WhatsApp Order Builder/.test(workContent.orderBuilderImage), 'WhatsApp Order Builder Work card uses the correct local tool link and meaningful screenshot alt text');
-assert(workContent.wonderAlt === 'WonderCubs Studio application architecture diagram', 'WonderCubs architecture image has accurate alt text');
+assert(workContent.stickyLive === 'Try it live ↗' && !/WonderCubs/i.test(workContent.text), 'Sticky Notes links to its live demo and WonderCubs is gone');
 assert(!/AI agents|working AI|InterSacks Office Automation|Excel Report Generator|PDF-to-Excel Extractor|Folder Auto Backup|Bulk File Renamer/i.test(workContent.text), 'Work page removes overstated AI and planned Python automation claims');
 assert(!workContent.badges.some((badge) => /Website|Interactive Design|Funeral Services|E-commerce/i.test(badge)), 'Work technology badges contain no project-type or industry labels');
 assert(workContent.externalLinksValid, 'All Work external links use new tabs with noopener and noreferrer');
