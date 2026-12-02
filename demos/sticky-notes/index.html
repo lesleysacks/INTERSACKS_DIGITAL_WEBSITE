@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Sticky Notes | Live demo by InterSacks Digital</title>
+<meta name="description" content="Try the Sticky Notes board: create, edit, colour, search and delete notes in your browser. A live demo by InterSacks Digital.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2f4858">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="notes.css">
+<link rel="stylesheet" href="../demo-banner.css">
+<script src="notes.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#board">Skip to the notes</a>
+<header class="top">
+  <div class="wrap top-row">
+    <p class="logo"><span aria-hidden="true">▤</span> Sticky Notes</p>
+    <label class="search"><span class="visually-hidden">Search notes</span><input id="search" type="search" placeholder="Search notes" autocomplete="off"></label>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <section class="composer" aria-labelledby="new-note-title">
+    <h1 id="new-note-title">Your sticky notes</h1>
+    <p class="hint">Add a note, give it a colour, then edit or delete it. Notes live only on this page: nothing is saved or sent anywhere, and a refresh starts over.</p>
+    <form id="note-form" class="note-form" novalidate>
+      <label>Title<input id="note-title" name="title" maxlength="60" required placeholder="e.g. Call the plumber"></label>
+      <label>Note<textarea id="note-body" name="body" rows="3" maxlength="400" placeholder="Anything you need to remember"></textarea></label>
+      <fieldset class="colours"><legend>Colour</legend>
+        <label><input type="radio" name="colour" value="yellow" checked><span class="swatch yellow"></span><span class="visually-hidden">Yellow</span></label>
+        <label><input type="radio" name="colour" value="pink"><span class="swatch pink"></span><span class="visually-hidden">Pink</span></label>
+        <label><input type="radio" name="colour" value="blue"><span class="swatch blue"></span><span class="visually-hidden">Blue</span></label>
+        <label><input type="radio" name="colour" value="green"><span class="swatch green"></span><span class="visually-hidden">Green</span></label>
+      </fieldset>
+      <div class="form-actions"><button class="btn" type="submit" id="save-btn">Add note</button><button class="btn ghost" type="button" id="cancel-edit" hidden>Cancel edit</button></div>
+      <p class="form-error" id="form-error" role="alert"></p>
+    </form>
+  </section>
+  <p class="count" id="count" aria-live="polite"></p>
+  <ul class="board" id="board" aria-label="Notes"></ul>
+  <p class="empty" id="empty" hidden>No notes match. Try another search or add one above.</p>
+</main>
+<div class="isd-demo-banner" role="note">Live demo by <a href="../../index.html">InterSacks Digital</a>. Nothing you type is saved. <a href="../../contact.html">Want a tool like this? <span aria-hidden="true">→</span></a></div>
+</body>
+</html>
