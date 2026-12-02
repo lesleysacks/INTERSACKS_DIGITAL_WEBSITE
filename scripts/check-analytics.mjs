@@ -54,7 +54,8 @@ const goto = async (path) => {
 
 const events = () => evaluate(`(() => (window.dataLayer || []).filter((item) => item && item[0] === 'event').map((item) => ({ name: item[1], params: { page_path: item[2] && item[2].page_path, link_location: item[2] && item[2].link_location, service_name: item[2] && item[2].service_name } })))()`);
 
-const click = (selector) => evaluate(`(() => { const link = document.querySelector(${JSON.stringify(selector)}); if (!link) return false; link.click(); return true; })()`);
+// Links now navigate immediately, so each click is kept on the page to read dataLayer.
+const click = (selector) => evaluate(`(() => { const link = document.querySelector(${JSON.stringify(selector)}); if (!link) return false; window.addEventListener('click', (event) => event.preventDefault(), { once: true }); link.click(); return true; })()`);
 
 await goto('index.html');
 const home = await evaluate(`(() => ({ scripts: document.querySelectorAll('script[src="js/analytics.js"]').length, id: ${JSON.stringify('G-XCN1MN0GHR')} }))()`);
@@ -112,12 +113,12 @@ const leaked = JSON.stringify(contactEvents);
 if (leaked.includes('@') || leaked.includes('084') || leaked.includes('27843252262')) fail('Analytics parameters included contact details');
 
 await goto('work.html');
-await evaluate(`(() => { const link = [...document.querySelectorAll('a')].find((item) => /request a quote/i.test(item.textContent || '')); if (!link) return false; link.click(); return true; })()`);
+await evaluate(`(() => { const link = [...document.querySelectorAll('a')].find((item) => /request a quote/i.test(item.textContent || '')); if (!link) return false; window.addEventListener('click', (event) => event.preventDefault(), { once: true }); link.click(); return true; })()`);
 const workQuotes = (await events()).filter((event) => event.name === 'quote_request_click');
 if (workQuotes.length !== 1 || workQuotes[0].params.link_location !== 'hero') fail(`Work quote event was ${JSON.stringify(workQuotes)}`);
 
 await goto('services.html');
-await evaluate(`(() => { const link = [...document.querySelectorAll('#how-it-works a')].find((item) => /quote request/i.test(item.textContent || '')); if (!link) return false; link.click(); return true; })()`);
+await evaluate(`(() => { const link = [...document.querySelectorAll('#how-it-works a')].find((item) => /quote request/i.test(item.textContent || '')); if (!link) return false; window.addEventListener('click', (event) => event.preventDefault(), { once: true }); link.click(); return true; })()`);
 const processQuotes = (await events()).filter((event) => event.name === 'quote_request_click');
 if (processQuotes.length !== 1 || processQuotes[0].params.link_location !== 'page') fail(`How-it-works quote event was ${JSON.stringify(processQuotes)}`);
 

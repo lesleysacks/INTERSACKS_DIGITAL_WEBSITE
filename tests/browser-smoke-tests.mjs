@@ -334,115 +334,52 @@ assert(resourceHub.restoredCount === resourceHub.cardCount, 'Resource Hub reset 
 assert(resourceHub.downloads === 5, 'Resource Hub provides three Python and two planning downloads');
 assert(resourceHub.copyControls >= 9 && resourceHub.hasLiveStatus, 'Resource Hub copy controls provide accessible status feedback');
 
-await evaluate(`(() => {
-  try {
-    const storage = window.sessionStorage;
-    if (storage && typeof storage.clear === 'function') storage.clear();
-  } catch (error) { }
-})()`);
+// Release 2: no loading screen or covering overlay; links are never delayed;
+// cross-document view transitions are declared in CSS.
 await navigate('index.html');
-const loaderChecks = await evaluate(`(() => {
-  const loader = document.querySelector('#site-loader');
-  const logo = loader && loader.querySelector('.site-loader-logo');
-  const name = loader && loader.querySelector('.site-loader-name');
-  const progress = loader && loader.querySelector('.site-loader-progress');
+const fastStart = await evaluate(`(() => {
+  const rules = [];
+  for (const sheet of document.styleSheets) {
+    try { for (const rule of sheet.cssRules) rules.push(rule.cssText); } catch (error) { }
+  }
+  const css = rules.join('\\n');
+  const overlay = getComputedStyle(document.documentElement, '::before');
   return {
-    loaderPresent: Boolean(loader),
-    loaderLogo: Boolean(logo),
-    logoSource: logo ? new URL(logo.getAttribute('src'), window.location.href).pathname.endsWith('/favicon.svg') : false,
-    logoAlt: logo ? logo.getAttribute('alt') : '',
-    logoAriaHidden: logo ? logo.getAttribute('aria-hidden') : '',
-    logoWidth: logo ? Number.parseInt(logo.getAttribute('width'), 10) : 0,
-    logoHeight: logo ? Number.parseInt(logo.getAttribute('height'), 10) : 0,
-    logoNaturalWidth: logo ? logo.naturalWidth : 0,
-    logoNaturalHeight: logo ? logo.naturalHeight : 0,
-    oldMarkAbsent: !document.querySelector('.site-loader-mark'),
-    labelVisible: Boolean(name && name.textContent.trim()),
-    progressVisible: Boolean(progress),
-    pageReady: document.documentElement.classList.contains('page-ready')
+    loaderGone: !document.querySelector('#site-loader, .site-loader'),
+    mainVisible: getComputedStyle(document.querySelector('main')).opacity !== '0',
+    noCoveringOverlay: overlay.content === 'none' || overlay.content === 'normal' || overlay.position !== 'fixed',
+    viewTransition: /@view-transition/.test(css),
+    headerNamed: getComputedStyle(document.querySelector('.site-header')).viewTransitionName === 'site-header'
   };
 })()`);
-assert(loaderChecks.loaderPresent && loaderChecks.loaderLogo && loaderChecks.logoSource, 'Homepage loader uses favicon.svg');
-assert(loaderChecks.oldMarkAbsent, 'Text-based homepage loader mark is removed');
-assert(loaderChecks.logoAlt === '' && loaderChecks.logoAriaHidden === 'true', 'Loader logo uses empty alt text and aria-hidden');
-assert(loaderChecks.logoWidth > 0 && loaderChecks.logoHeight > 0 && loaderChecks.logoNaturalWidth > 0 && loaderChecks.logoNaturalHeight > 0, 'Loader logo has positive dimensions');
-assert(loaderChecks.labelVisible && loaderChecks.progressVisible, 'Loader exposes visible label text and progress indicator');
-assert(loaderChecks.pageReady, 'Homepage is revealed once the loader has initialized');
+assert(fastStart.loaderGone && fastStart.mainVisible && fastStart.noCoveringOverlay, `Homepage shows content immediately with no loader or overlay: ${JSON.stringify(fastStart)}`);
+assert(fastStart.viewTransition && fastStart.headerNamed, `Page transitions use CSS view transitions with a fixed header: ${JSON.stringify(fastStart)}`);
 
-await evaluate(`(() => {
-  try {
-    const storage = window.sessionStorage;
-    if (storage && typeof storage.clear === 'function') storage.clear();
-  } catch (error) { }
-})()`);
-await navigate('index.html');
-const initialLoaderState = await evaluate(`(() => {
-  const loader = document.querySelector('#site-loader');
-  return loader ? {
-    display: getComputedStyle(loader).display,
-    visibility: getComputedStyle(loader).visibility,
-    opacity: getComputedStyle(loader).opacity,
-    pageReady: document.documentElement.classList.contains('page-ready')
-  } : null;
-})()`);
-assert(initialLoaderState && initialLoaderState.display !== 'none' && initialLoaderState.visibility === 'visible', 'First homepage visit shows the loader');
-await sleep(2100);
-const dismissedLoaderState = await evaluate(`(() => {
-  const loader = document.querySelector('#site-loader');
-  return loader ? {
-    hidden: loader.hasAttribute('hidden'),
-    classHidden: loader.classList.contains('is-hidden'),
-    visibility: getComputedStyle(loader).visibility,
-    opacity: getComputedStyle(loader).opacity,
-    pageReady: document.documentElement.classList.contains('page-ready')
-  } : { removed: true, pageReady: document.documentElement.classList.contains('page-ready') };
-})()`);
-assert(dismissedLoaderState && (dismissedLoaderState.hidden || dismissedLoaderState.classHidden || dismissedLoaderState.opacity === '0' || dismissedLoaderState.visibility === 'hidden' || dismissedLoaderState.removed) && dismissedLoaderState.pageReady, 'First visit dismisses the loader and reveals the page');
-
-await evaluate(`(() => {
-  try {
-    const storage = window.sessionStorage;
-    if (storage && typeof storage.setItem === 'function') storage.setItem('intersacks-loader-shown', 'true');
-  } catch (error) { }
-})()`);
-await navigate('index.html');
-const secondVisitLoaderState = await evaluate(`(() => {
-  const loader = document.querySelector('#site-loader');
-  return {
-    missing: !loader,
-    pageReady: document.documentElement.classList.contains('page-ready'),
-    sessionState: window.sessionStorage.getItem('intersacks-loader-shown')
+const linkBehaviour = await evaluate(`(() => {
+  const makeLink = (href, attributes = {}) => {
+    const link = document.createElement('a');
+    link.href = href;
+    Object.entries(attributes).forEach(([name, value]) => link.setAttribute(name, value));
+    link.textContent = 'test link';
+    document.body.append(link);
+    return link;
   };
+  const prevented = (link) => {
+    let result = false;
+    const stop = (event) => { result = event.defaultPrevented; event.preventDefault(); };
+    window.addEventListener('click', stop, { once: true });
+    link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
+    link.remove();
+    return result;
+  };
+  const hover = makeLink('about.html');
+  hover.dispatchEvent(new PointerEvent('pointerover', { bubbles: true }));
+  const prefetchAdded = Boolean(document.head.querySelector('link[rel="prefetch"][href$="about.html"]'));
+  hover.remove();
+  return { delayed: prevented(makeLink('services.html')), prefetchAdded };
 })()`);
-assert(secondVisitLoaderState.missing && secondVisitLoaderState.pageReady && secondVisitLoaderState.sessionState === 'true', 'Second homepage visit in the same session skips the loader');
-
-await send('Page.addScriptToEvaluateOnNewDocument', { source: 'Object.defineProperty(window, "sessionStorage", { configurable: true, get: () => { throw new Error("sessionStorage unavailable"); } });' });
-await navigate('index.html');
-const storageFailureState = await evaluate(`(() => ({
-  pageReady: document.documentElement.classList.contains('page-ready'),
-  contentVisible: getComputedStyle(document.querySelector('main')).opacity !== '0'
-}))()`);
-assert(storageFailureState.pageReady && storageFailureState.contentVisible, 'SessionStorage failure does not break the homepage');
-
-await send('Page.addScriptToEvaluateOnNewDocument', { source: 'Object.defineProperty(window, "sessionStorage", { configurable: true, get: () => window.__sessionStorageFallback__ || (window.__sessionStorageFallback__ = { getItem: () => null, setItem: () => {}, removeItem: () => {}, clear: () => {} }) });' });
-await send('Page.addScriptToEvaluateOnNewDocument', { source: '(() => { const originalSetTimeout = window.setTimeout; window.setTimeout = (callback, delay, ...args) => delay === 1000 ? 0 : originalSetTimeout(callback, delay, ...args); originalSetTimeout(() => { window.setTimeout = originalSetTimeout; }, 3000); })();' });
-await evaluate(`(() => {
-  try {
-    const storage = window.sessionStorage;
-    if (storage && typeof storage.clear === 'function') storage.clear();
-  } catch (error) { }
-})()`);
-await navigate('index.html');
-const beforeSafetyTimeout = await evaluate(`(() => ({
-  loaderPresent: Boolean(document.querySelector('#site-loader')),
-  loaderHidden: !document.querySelector('#site-loader') || document.querySelector('#site-loader').hasAttribute('hidden')
-}))()`);
-await sleep(3100);
-const safetyTimeoutState = await evaluate(`(() => ({
-  pageReady: document.documentElement.classList.contains('page-ready'),
-  loaderHidden: !document.querySelector('#site-loader') || document.querySelector('#site-loader').hasAttribute('hidden')
-}))()`);
-assert(beforeSafetyTimeout.loaderPresent && !beforeSafetyTimeout.loaderHidden && safetyTimeoutState.pageReady && safetyTimeoutState.loaderHidden, 'Safety timeout releases the page without leaving it inert');
+assert(!linkBehaviour.delayed, 'Internal page links are not intercepted or delayed');
+assert(linkBehaviour.prefetchAdded, 'Pointing at an internal page link prefetches that page');
 
 await send('Emulation.setScriptExecutionDisabled', { value: true });
 await navigate('index.html');
@@ -454,133 +391,13 @@ assert(noScriptReveal, 'Reveal content remains visible when JavaScript is disabl
 await send('Emulation.setScriptExecutionDisabled', { value: false });
 
 await send('Emulation.setEmulatedMedia', { media: 'screen', features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
-await send('Page.addScriptToEvaluateOnNewDocument', { source: 'Object.defineProperty(window, "sessionStorage", { configurable: true, get: () => ({ getItem: () => null, setItem: () => {}, removeItem: () => {}, clear: () => {} }) });' });
 await navigate('index.html');
 const reducedMotion = await evaluate(`(() => {
-  const loader = document.querySelector('#site-loader');
-  const reveal = document.querySelector('.reveal');
-  const loaderLogo = loader && loader.querySelector('.site-loader-logo');
-  const revealStyle = getComputedStyle(reveal);
-  const loaderStyle = loaderLogo ? getComputedStyle(loaderLogo) : null;
-  return {
-    loaderPresent: Boolean(loader),
-    loaderHidden: !loader || loader.hasAttribute('hidden') || getComputedStyle(loader).visibility === 'hidden' || getComputedStyle(loader).opacity === '0',
-    revealOpacity: revealStyle.opacity,
-    revealTransform: revealStyle.transform,
-    revealDuration: parseFloat(revealStyle.transitionDuration),
-    logoAnimation: loaderStyle ? loaderStyle.animationName : 'not-applicable',
-    logoOpacity: loaderStyle ? loaderStyle.opacity : 'not-applicable',
-    overlayTransitionDuration: parseFloat(getComputedStyle(document.documentElement, '::before').transitionDuration)
-  };
+  const revealStyle = getComputedStyle(document.querySelector('.reveal'));
+  return { opacity: revealStyle.opacity, transform: revealStyle.transform, duration: parseFloat(revealStyle.transitionDuration) };
 })()`);
-assert(reducedMotion.revealOpacity === '1' && reducedMotion.revealTransform === 'none' && reducedMotion.revealDuration <= 0.001 && reducedMotion.overlayTransitionDuration <= 0.001 && (reducedMotion.loaderHidden || (reducedMotion.loaderPresent && reducedMotion.logoAnimation === 'none' && reducedMotion.logoOpacity === '1')), `Reduced-motion mode keeps reveal content visible without motion and disables loader animation: ${JSON.stringify(reducedMotion)}`);
+assert(reducedMotion.opacity === '1' && reducedMotion.transform === 'none' && reducedMotion.duration <= 0.001, `Reduced-motion mode keeps reveal content visible without motion: ${JSON.stringify(reducedMotion)}`);
 await send('Emulation.setEmulatedMedia', { media: 'screen', features: [] });
-
-await navigate('index.html');
-const linkBehaviour = await evaluate(`(() => {
-  const originalSetTimeout = window.setTimeout;
-  const originalClearTimeout = window.clearTimeout;
-  const scheduled = [];
-  window.setTimeout = (callback, delay) => {
-    scheduled.push({ callback, delay });
-    return scheduled.length;
-  };
-  window.clearTimeout = () => {};
-  const makeLink = (href, attributes = {}) => {
-    const link = document.createElement('a');
-    link.href = href;
-    Object.entries(attributes).forEach(([name, value]) => link.setAttribute(name, value));
-    link.textContent = 'test link';
-    document.body.append(link);
-    return link;
-  };
-  const dispatch = (link, options = {}) => {
-    const event = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0, ...options });
-    link.dispatchEvent(event);
-    link.remove();
-    return event.defaultPrevented;
-  };
-  const eligible = makeLink('about.html');
-  const firstEligiblePrevented = dispatch(eligible);
-  const firstEligibleTransitioned = document.documentElement.classList.contains('page-leaving');
-  const leavingMainOpacity = getComputedStyle(document.querySelector('main')).opacity;
-  const leavingOverlay = getComputedStyle(document.documentElement, '::before');
-  const loaderProbe = document.createElement('div');
-  loaderProbe.className = 'site-loader';
-  document.body.append(loaderProbe);
-  const loaderZIndex = getComputedStyle(loaderProbe).zIndex;
-  const secondEligiblePrevented = dispatch(makeLink('services.html'));
-  const excluded = [
-    dispatch(makeLink('assets/resources/python/static_site_scaffold.py', { download: '' })),
-    dispatch(makeLink('#main')),
-    dispatch(makeLink('https://example.com/')),
-    dispatch(makeLink('mailto:test@example.com')),
-    dispatch(makeLink('tel:+27123456789')),
-    dispatch(makeLink('https://wa.me/27843252262')),
-    dispatch(makeLink('contact.html', { target: '_blank' })),
-    dispatch(makeLink('work.html'), { ctrlKey: true })
-  ];
-  const leavingOverlayState = {
-    position: leavingOverlay.position,
-    inset: [leavingOverlay.top, leavingOverlay.right, leavingOverlay.bottom, leavingOverlay.left],
-    backgroundColor: leavingOverlay.backgroundColor,
-    backgroundImage: leavingOverlay.backgroundImage,
-    opacity: leavingOverlay.opacity,
-    visibility: leavingOverlay.visibility,
-    pointerEvents: leavingOverlay.pointerEvents,
-    transitionDuration: parseFloat(leavingOverlay.transitionDuration),
-    loaderZIndex
-  };
-  window.dispatchEvent(new Event('pageshow'));
-  const restoredLeaving = document.documentElement.classList.contains('page-leaving');
-  const restoredReady = document.documentElement.classList.contains('page-ready');
-  window.setTimeout = originalSetTimeout;
-  window.clearTimeout = originalClearTimeout;
-  return {
-    firstEligiblePrevented,
-    firstEligibleTransitioned,
-    secondEligiblePrevented,
-    scheduledDelays: scheduled.map(({ delay }) => delay),
-    leavingMainOpacity,
-    leavingOverlay: leavingOverlayState,
-    restoredLeaving,
-    restoredReady,
-    excluded
-  };
-})()`);
-assert(linkBehaviour.firstEligiblePrevented && linkBehaviour.firstEligibleTransitioned && linkBehaviour.scheduledDelays.length === 1 && linkBehaviour.scheduledDelays[0] === 180, 'Eligible primary-page clicks are prevented and enter a 180ms transition');
-assert(linkBehaviour.secondEligiblePrevented && linkBehaviour.scheduledDelays.length === 1, 'Rapid repeated primary-page clicks are prevented and schedule only one navigation');
-assert(linkBehaviour.leavingMainOpacity === '1' && linkBehaviour.leavingOverlay.position === 'fixed' && linkBehaviour.leavingOverlay.inset.every((value) => value === '0px') && linkBehaviour.leavingOverlay.backgroundColor === 'rgb(8, 20, 35)' && linkBehaviour.leavingOverlay.backgroundImage.includes('/favicon.svg') && linkBehaviour.leavingOverlay.visibility === 'visible' && linkBehaviour.leavingOverlay.pointerEvents === 'none' && linkBehaviour.leavingOverlay.transitionDuration === 0.18, `Leaving state keeps content visible under the navy favicon overlay: ${JSON.stringify(linkBehaviour)}`);
-assert(Number(linkBehaviour.leavingOverlay.loaderZIndex) > 900, 'Homepage loader remains above the transition overlay');
-assert(linkBehaviour.excluded.every((prevented) => !prevented), 'Downloads, anchors, external, mailto, tel, WhatsApp, new-tab and modified clicks are not prevented');
-assert(!linkBehaviour.restoredLeaving && linkBehaviour.restoredReady, 'Back/forward pageshow restores a usable page state');
-
-await navigate('services.html');
-await evaluate(`(() => {
-  document.documentElement.classList.remove('page-ready');
-  document.documentElement.classList.add('page-leaving');
-  return true;
-})()`);
-await sleep(250);
-const leavingOverlay = await evaluate(`(() => {
-  const overlay = getComputedStyle(document.documentElement, '::before');
-  return { opacity: overlay.opacity, visibility: overlay.visibility };
-})()`);
-await evaluate(`(() => {
-  document.documentElement.classList.remove('page-leaving');
-  document.documentElement.classList.add('page-ready');
-  return true;
-})()`);
-await sleep(250);
-const readyOverlay = await evaluate(`(() => {
-  const ready = getComputedStyle(document.documentElement, '::before');
-  return {
-    opacity: ready.opacity,
-    visibility: ready.visibility,
-    pointerEvents: ready.pointerEvents
-  };
-})()`);
-assert(leavingOverlay.opacity === '1' && leavingOverlay.visibility === 'visible' && readyOverlay.opacity === '0' && readyOverlay.visibility === 'hidden' && readyOverlay.pointerEvents === 'none', `Page-ready fades the branded overlay away without hiding page content: ${JSON.stringify({ leavingOverlay, readyOverlay })}`);
 
 await send('Emulation.setEmulatedMedia', { media: 'screen', features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
 await navigate('assets/quote_generator.html');
@@ -612,13 +429,16 @@ await send('Emulation.setEmulatedMedia', { media: 'screen', features: [] });
 await navigate('index.html');
 const homepage = await evaluate(`(() => ({
   text: document.body.innerText,
-  projects: [...document.querySelectorAll('.work-grid .project h3')].map((heading) => heading.textContent.trim()),
-  externalLinksValid: [...document.querySelectorAll('.work-grid a[href^="http"]')].every((link) => link.target === '_blank' && link.relList.contains('noopener') && link.relList.contains('noreferrer')),
+  industries: [...document.querySelectorAll('.industry-gallery .industry-tile h3')].map((heading) => heading.textContent.trim()),
+  galleryLinks: document.querySelectorAll('.industry-gallery a').length,
+  galleryImagesOk: [...document.querySelectorAll('.industry-gallery img')].every((image) => image.getAttribute('alt') && image.getAttribute('srcset')),
+  heroCardLinks: document.querySelectorAll('.hero-stage a').length,
   capabilityCount: document.querySelectorAll('.capabilities-grid article').length
 }))()`);
-assert(homepage.projects.join('|') === 'Generative A.I — Industrial Automation|Sparkle & Co. Cleaning|Sticky Notes Capstone', 'Homepage shows the three specified projects, with the demo under its fictional name');
-assert(!/Northstar|Arch Studio|Field Notes Co\.|Sarah M\.|Daniel R\.|Mia K\.|Client notes/i.test(homepage.text), 'Homepage contains no fictional projects or testimonials');
-assert(homepage.externalLinksValid, 'Homepage project links use new tabs with noopener and noreferrer');
+assert(homepage.industries.join('|') === 'Guesthouses & B&Bs|Farm stays & self-catering|Dental practices|Medical & after-hours clinics|Trades & services|Shops & food', `Homepage gallery shows one image per industry: ${homepage.industries.join('|')}`);
+assert(homepage.galleryLinks === 0 && homepage.heroCardLinks === 0, 'Homepage gallery and hero cards are images only, without links');
+assert(homepage.galleryImagesOk, 'Every gallery image has alt text and a responsive srcset');
+assert(!/Generative A\.I|Northstar|Arch Studio|Field Notes Co\.|Sarah M\.|Daniel R\.|Mia K\.|Client notes/i.test(homepage.text), 'Homepage contains no Generative A.I card and no invented testimonials');
 assert(homepage.capabilityCount === 3, 'Homepage contains three objective capability items');
 
 await navigate('work.html');
@@ -640,7 +460,7 @@ const workContent = await evaluate(`(() => {
     externalLinksValid: [...document.querySelectorAll('a[href^="http"]')].every((link) => link.target === '_blank' && link.relList.contains('noopener') && link.relList.contains('noreferrer'))
   };
 })()`);
-assert(workContent.featured.join('|') === 'Generative A.I — Industrial Automation|Sticky Notes Capstone|WonderCubs Studio — In Development', 'Featured Work uses the specified order and status');
+assert(workContent.featured.join('|') === 'Sticky Notes Capstone|WonderCubs Studio — In Development', 'Featured Work no longer includes Generative A.I and keeps the specified order and status');
 assert(workContent.recent.join('|') === 'Summit Ridge Guest Farm & Spa|Maple Lane Guesthouse|Vineyard Family Dentistry|Bright Smile Dental Studio|Sparkle & Co. Cleaning|CoolFlow Air|Corner Cellar|Evergreen Memorial Services', 'Demo websites list two guesthouse and two dentist demos first, then one per other industry, all under fictional names');
 assert(workContent.software.join('|') === 'Invoice Generator|Quote Generator|Job Card Generator|WhatsApp Order Builder', 'Software & Automation contains all four working browser tools in order');
 assert(workContent.jobCardLink === 'Open Live Tool ↗' && /Job Card Generator/.test(workContent.jobCardImage), 'Job Card Work card uses the correct local tool link and meaningful screenshot alt text');

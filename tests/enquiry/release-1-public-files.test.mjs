@@ -186,3 +186,31 @@ test('Release 2: guesthouse and dentist demos are fictional, hidden from search,
   assert.equal(read('sitemap.xml').includes('/demos/'), false);
   assert.match(read('privacy.html'), /demo websites under \/demos\/ do not/);
 });
+
+test('Release 2: photo heroes, image-only industry gallery, no loader, CSS page transitions', () => {
+  const heroPages = { 'services.html': 'services', 'work.html': 'work', 'about.html': 'about', 'contact.html': 'contact', 'privacy.html': 'privacy', 'resources.html': 'tools', 'payments.html': 'services', '404.html': 'services' };
+  for (const [page, name] of Object.entries(heroPages)) {
+    const html = read(page);
+    const img = /<section class="(?:page-hero|resource-hero)[^"]*"[^>]*><img class="hero-bg" ([^>]+)>/.exec(html);
+    assert.ok(img, `${page} hero photo`);
+    assert.match(img[1], new RegExp(`src="assets/images/heroes/${name}-1600\\.webp"`), page);
+    assert.match(img[1], /srcset="[^"]+800w, [^"]+1600w"/, page);
+    assert.match(img[1], /alt=""/, page);
+    for (const size of [800, 1600]) assert.ok(existsSync(root + `assets/images/heroes/${name}-${size}.webp`), `${name}-${size}`);
+  }
+  const home = read('index.html');
+  const gallery = /<div class="industry-gallery">([\s\S]*?)\n {6}<\/div>/.exec(home)[1];
+  assert.equal((gallery.match(/<figure class="industry-tile/g) || []).length, 6);
+  assert.equal(/<a\b/.test(gallery), false, 'gallery tiles are not links');
+  assert.equal(/<a class="float-card/.test(home), false, 'hero cards are not links');
+  for (const src of gallery.match(/assets\/images\/projects\/[a-z-]+(?:-720)?\.webp/g)) assert.ok(existsSync(root + src), src);
+  assert.equal(/generative/i.test(home + read('work.html')), false, 'Generative A.I removed');
+  for (const page of SITE_PAGES) assert.equal(/site-loader/.test(read(page)), false, `${page} has no loader`);
+  const css = read('css/styles.css');
+  assert.match(css, /@view-transition\{\s*navigation:auto\}/);
+  assert.equal(/\.js::before|page-leaving|site-loader/.test(css), false, 'old overlay and loader styles removed');
+  assert.match(css, /--font:'Manrope','Manrope Fallback'/, 'metric-matched sans fallback');
+  assert.match(css, /--serif:'Playfair Display','Playfair Fallback'/, 'metric-matched serif fallback');
+  const script = read('js/script.js');
+  assert.equal(/location\.assign|page-leaving|setTimeout/.test(script), false, 'links are not delayed by script');
+});
