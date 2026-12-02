@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Vineyard Family Dentistry | Dental practice in Paarl (demo website)</title>
+<meta name="description" content="A demo website by InterSacks Digital for Vineyard Family Dentistry, a fictional dental practice in Paarl.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.intersacks.co.za/demos/vineyard-dental/">
+<meta name="theme-color" content="#2F5D50">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:wght@400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="../demo-banner.css">
+<script src="site-data.js" defer></script>
+<script src="demo.js" defer></script>
+</head>
+<body class="layout-centered">
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" id="brand">Vineyard Family Dentistry</a>
+    <ul class="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#visit">Hours &amp; location</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a class="btn btn-accent" href="#book">Book a visit</a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+      <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="#services">Services</a><a href="#visit">Hours &amp; location</a><a href="#faq">FAQ</a><a href="#book">Book a visit</a>
+  </nav>
+</header>
+
+<main id="main">
+  
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" id="heroEyebrow"></p>
+        <h1 id="heroTitle"></h1>
+        <p class="lead" id="heroIntro" style="margin-top:16px"></p>
+        <div class="btns">
+          <a class="btn btn-accent" id="heroCall" href="#book">
+            <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+            Call to book
+          </a>
+          <a class="btn btn-ghost" href="#book">Request an appointment</a>
+          <a class="btn btn-ghost" id="heroWa" hidden>WhatsApp us</a>
+        </div>
+        <div class="chips">
+          <span class="chip"><span class="dot" id="openDot"></span><span id="openText">Checking hours…</span></span>
+          <a class="chip" id="ratingChip" href="#book"></a>
+        </div>
+      </div>
+      <div class="hero-img"><img id="heroImg" alt="" fetchpriority="high" width="1600" height="1067"></div>
+    </div>
+  </section>
+
+  
+  <section id="services" class="alt">
+    <div class="wrap">
+      <p class="eyebrow">What we do</p>
+      <h2>Dental care for every stage</h2>
+      <p class="muted lead">From routine check-ups to fixing a painful tooth. Not sure what you need? Call and we'll advise.</p>
+      <div class="grid3" id="serviceGrid"></div>
+    </div>
+  </section>
+
+  
+  <section>
+    <div class="wrap two">
+      <img id="secondImg" alt="" loading="lazy" width="1100" height="880">
+      <div>
+        <p class="eyebrow">Why patients choose us</p>
+        <h2 id="aboutTitle"></h2>
+        <ul class="easy">
+          <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Book in seconds.</strong> Tap to call, or send a request and we'll phone you back.</span></li>
+          <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Know before you go.</strong> Hours, directions and what to expect, all on one page.</span></li>
+          <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><span id="aboutRating"></span></li>
+        </ul>
+        <p class="about-note">Dr Naledi Mokoena and the team have cared for Paarl families for over a decade. Expect unhurried appointments, clear explanations and no surprises on the bill. We speak English, Afrikaans and isiXhosa.</p>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="alt">
+    <div class="wrap">
+      <div class="rating-box">
+        <div>
+          <p class="eyebrow">What patients say</p>
+          <div class="big" id="ratingBig"></div>
+          <p class="stars" id="ratingStars" aria-hidden="true"></p>
+          <p class="muted" id="ratingCount"></p>
+        </div>
+        <a class="btn btn-primary" id="reviewsLink" href="#book">Book a visit</a>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="book">
+    <div class="wrap two" style="align-items:start">
+      <div>
+        <p class="eyebrow">Book a visit</p>
+        <h2>Request an appointment</h2>
+        <p class="muted">Tell us when suits you and we'll call to confirm. Need to be seen urgently? Please phone instead.</p>
+        <p style="margin-top:18px"><a class="btn btn-accent" href="#book">Call 021 000 0000 (demo)</a></p>
+      </div>
+      <div class="card">
+        <form id="bookForm" novalidate>
+          <div class="f2">
+            <div><label for="fName">Your name</label><input id="fName" name="fullname" autocomplete="name" required></div>
+            <div><label for="fPhone">Cellphone</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="082 123 4567" required></div>
+          </div>
+          <div class="f2">
+            <div><label for="fReason">Reason for visit</label>
+              <select id="fReason" name="reason"><option>Check-up &amp; clean</option><option>Toothache / pain</option><option>Filling or repair</option><option>Whitening</option><option>Something else</option></select></div>
+            <div><label for="fWhen">Preferred day</label><input id="fWhen" name="when" type="date"></div>
+          </div>
+          <div><label for="fMsg">Anything we should know? (optional)</label><textarea id="fMsg" name="message" rows="3"></textarea></div>
+          <button class="btn btn-primary" type="submit">Send request</button>
+          <p class="notice" id="formNotice" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="visit" class="alt">
+    <div class="wrap two" style="align-items:start">
+      <div>
+        <p class="eyebrow">Visit us</p>
+        <h2>Hours &amp; location</h2>
+        <p id="addr" style="font-weight:600"></p>
+        <p class="muted" id="addrNote"></p>
+        <table class="hours" id="hoursTable" aria-label="Opening hours"></table>
+        <div class="btns">
+          <a class="btn btn-primary" id="dirLink" href="#book">Book a visit</a>
+          <a class="btn btn-ghost" href="#book">Call 021 000 0000 (demo)</a>
+        </div>
+      </div>
+      <div class="map map-demo" id="map" role="img" aria-label="Map placeholder: a live site would show the practice on a map"><span>Map shows here on a live site</span></div>
+    </div>
+  </section>
+
+  
+  <section id="faq">
+    <div class="wrap faq">
+      <p class="eyebrow">Questions</p>
+      <h2>Good to know</h2>
+      <div id="faqList"></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="cta">
+        <h2>Ready when you are</h2>
+        <p style="margin:8px auto 22px;max-width:46ch;opacity:.9">One tap to call. We'll find a time that works for you.</p>
+        <a class="btn btn-accent" href="#book">Call 021 000 0000 (demo)</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="demo">Demo website by InterSacks Digital. <span id="footName"></span> is a fictional practice made up for this demo.</p>
+    <p id="footAddr"></p>
+    <p class="muted" id="credits" style="margin-top:10px"></p>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn btn-accent" href="#book">Call now</a>
+  <a class="btn btn-primary" href="#book">Book</a>
+</div>
+
+<div class="isd-demo-banner" role="note">Demo website by <a href="../../index.html">InterSacks Digital</a>. Vineyard Family Dentistry is a fictional business. <a href="../../contact.html">Want one like this? <span aria-hidden="true">→</span></a></div>
+</body>
+</html>
