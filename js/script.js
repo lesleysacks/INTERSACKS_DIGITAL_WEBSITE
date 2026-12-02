@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // their native browser behaviour, including downloads and new-tab links.
   const internalPages = new Set([
     'index.html', 'about.html', 'services.html', 'work.html',
-    'resources.html', 'process.html', 'contact.html'
+    'resources.html', 'contact.html'
   ]);
   let navigationTimer = null;
 
