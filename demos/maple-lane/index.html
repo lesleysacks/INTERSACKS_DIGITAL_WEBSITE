@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Maple Lane Guesthouse: self-catering farm cottages with a hot tub (demo website)</title>
+<meta name="description" content="A demo website by InterSacks Digital for Maple Lane, a fictional set of self-catering cottages on a Winelands wine farm.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.intersacks.co.za/demos/maple-lane/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="../demo-banner.css">
+<script src="demo.js" defer></script>
+</head>
+<body>
+<a href="#main" class="sr-only focus:not-sr-only">Skip to content</a>
+<header class="bg-[var(--bg)] sticky top-0 inset-x-0 z-30 text-[var(--primary)]">
+  <nav class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between" aria-label="Main">
+    <a href="#" class="font-head text-2xl leading-tight"><span class="md:hidden">Maple Lane</span><span class="hidden md:inline">Maple Lane Guesthouse</span></a>
+    <ul class="hidden md:flex gap-8 items-center"><li><a href="#stay" class="navlink">Cottages</a></li><li><a href="#features" class="navlink">Hot Tub &amp; Pool</a></li><li><a href="#explore" class="navlink">The Farm</a></li><li><a href="#faq" class="navlink">FAQ</a></li><li><a href="#book" class="btn btn-accent !py-2">Find your cottage</a></li></ul>
+    <button id="menu-btn" class="md:hidden p-2" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </nav>
+  <div id="menu" class="hidden md:hidden bg-[var(--bg)] text-[var(--text)] px-6 pb-6 shadow-lg">
+    <ul class="flex flex-col gap-3"><li><a href="#stay" class="navlink">Cottages</a></li><li><a href="#features" class="navlink">Hot Tub &amp; Pool</a></li><li><a href="#explore" class="navlink">The Farm</a></li><li><a href="#faq" class="navlink">FAQ</a></li><li><a href="#book" class="btn btn-accent mt-2">Find your cottage</a></li></ul>
+  </div>
+</header>
+<main id="main">
+
+<section class="pt-10 md:pt-14 pb-20" aria-labelledby="hero-h">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-12 gap-10 items-center">
+    <div class="md:col-span-7">
+      <p class="text-lg text-[var(--accent)] mb-5">On a working wine farm near Paarl</p>
+      <h1 id="hero-h" class="font-head text-5xl md:text-[5.2rem] leading-[0.98] text-[var(--primary)]">Self-catering farm cottages with a wood-fired hot tub</h1>
+      <p class="mt-7 text-lg md:text-xl max-w-xl">Five private units on a working Paarl wine farm, from romantic suites for two to a six-sleeper manor house. Book directly with your host.</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href="#stay" class="btn btn-primary">Find your cottage</a>
+        <a href="#book" class="btn btn-outline">WhatsApp the host</a>
+      </div>
+    </div>
+    <div class="md:col-span-5">
+      <img src="img/photo-1699394577167-63e4ee738b43.webp" alt="A pool surrounded by a lush green hillside" class="arch w-full aspect-[3/4] object-cover" width="1200" height="1600">
+    </div>
+  </div>
+</section>
+
+<section class="py-20 section-alt" aria-labelledby="ps-h">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12">
+    <div>
+      <h2 id="ps-h" class="font-head text-3xl md:text-4xl mb-4 text-[var(--primary)]">Five lovely cottages, scattered across five websites</h2>
+      <p class="text-lg leading-relaxed">Until now, Maple Lane&#x27;s units lived on different booking platforms, each with different photos and descriptions. It was hard to compare them, or to know they all share the same farm, pool and host.</p>
+    </div>
+    <div>
+      <h2 class="font-head text-3xl md:text-4xl mb-4 text-[var(--primary)]">All five units, side by side, one message to book</h2>
+      <p class="text-lg leading-relaxed">Compare every unit at a glance, from the honeymoon-style Vine Cottage Blanc to the family-sized Manor House, and send your dates straight to the host on WhatsApp. No commission, no confusion.</p>
+    </div>
+  </div>
+</section>
+
+<section id="stay" class="py-20 section-alt" aria-labelledby="stay-h">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="md:flex md:items-end md:justify-between gap-8 mb-10">
+      <div>
+        <h2 id="stay-h" class="font-head text-4xl md:text-5xl text-[var(--primary)]">Find your cottage</h2>
+        <p class="text-lg mt-3 max-w-xl">Five self-catering units on one farm. Choose your group size to see which fit.</p>
+      </div>
+      <div class="mt-6 md:mt-0 flex flex-wrap gap-2" role="group" aria-label="Filter cottages by number of guests">
+        <button type="button" class="chip" aria-pressed="true" data-guests="0">All</button>
+        <button type="button" class="chip" aria-pressed="false" data-guests="2">2 guests</button>
+        <button type="button" class="chip" aria-pressed="false" data-guests="5">3–5 guests</button>
+        <button type="button" class="chip" aria-pressed="false" data-guests="6">6 guests</button>
+      </div>
+    </div>
+    <div id="units" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <article class="unit" data-min="1" data-max="2">
+        <img src="img/photo-1787507470165-d77594fa264b.webp" alt="A bed with patterned bedding against a floral headboard" class="w-full aspect-[4/3] object-cover" loading="lazy" width="900" height="675">
+        <div class="p-5">
+          <h3 class="font-head text-2xl text-[var(--primary)]">The Maple Room</h3>
+          <p class="mt-1 font-bold">Sleeps 2 </p>
+          <p class="mt-2">King bed · bath and shower · kitchenette</p>
+          <p class="placeholder-inline mt-2">From R950 per night</p>
+        </div>
+      </article>
+      <article class="unit" data-min="1" data-max="5">
+        <img src="img/photo-1767887733835-1d37fe563dc3.webp" alt="Red flowers on a windowsill with a bench" class="w-full aspect-[4/3] object-cover" loading="lazy" width="900" height="675">
+        <div class="p-5">
+          <h3 class="font-head text-2xl text-[var(--primary)]">Sunbird Suite</h3>
+          <p class="mt-1 font-bold">Sleeps 2–5 </p>
+          <p class="mt-2">King bed plus a children&#x27;s room</p>
+          <p class="placeholder-inline mt-2">From R1,250 per night</p>
+        </div>
+      </article>
+      <article class="unit" data-min="1" data-max="6">
+        <img src="img/photo-1689805000702-5d702a1d211b.webp" alt="Aerial view of a countryside farm with a swimming pool" class="w-full aspect-[4/3] object-cover" loading="lazy" width="900" height="675">
+        <div class="p-5">
+          <h3 class="font-head text-2xl text-[var(--primary)]">The Farm Manor House</h3>
+          <p class="mt-1 font-bold">Sleeps up to 6 </p>
+          <p class="mt-2">2 bedrooms, sleeps 6</p>
+          <p class="placeholder-inline mt-2">From R2,400 per night</p>
+        </div>
+      </article>
+      <article class="unit" data-min="1" data-max="2">
+        <img src="img/photo-1667526273488-378aa6f5f113.webp" alt="A glass of wine on a table at sunset" class="w-full aspect-[4/3] object-cover" loading="lazy" width="900" height="675">
+        <div class="p-5">
+          <h3 class="font-head text-2xl text-[var(--primary)]">Vine Cottage Rouge</h3>
+          <p class="mt-1 font-bold">Sleeps 2 </p>
+          <p class="mt-2">Free-standing, queen bed</p>
+          <p class="placeholder-inline mt-2">From R1,100 per night</p>
+        </div>
+      </article>
+      <article class="unit" data-min="1" data-max="2">
+        <img src="img/photo-1541972184324-d7e22e823db4.webp" alt="Two people holding wine glasses at sunset" class="w-full aspect-[4/3] object-cover" loading="lazy" width="900" height="675">
+        <div class="p-5">
+          <h3 class="font-head text-2xl text-[var(--primary)]">Vine Cottage Blanc</h3>
+          <p class="mt-1 font-bold">Sleeps 2 <span class="tag">Adults only</span></p>
+          <p class="mt-2">Free-standing, queen bed</p>
+          <p class="placeholder-inline mt-2">From R1,150 per night</p>
+        </div>
+      </article>
+    </div>
+    <p id="unit-status" class="sr-only" aria-live="polite"></p>
+    <p class="placeholder mt-6">Sample rates per night for this demo. A live site would show real prices and availability.</p>
+  </div>
+</section>
+<section id="features" class="py-20" aria-labelledby="feat-h">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-10">
+    <h2 id="feat-h" class="font-head text-4xl text-[var(--primary)]">Shared by every cottage</h2>
+    <div><h3 class="font-head text-2xl mb-2">Wood-fired hot tub</h3><p>Light the fire in the late afternoon, and by sunset the water is ready.</p></div>
+    <div><h3 class="font-head text-2xl mb-2">Pool and power</h3><p>A swimming pool on the farm, and units that aren't affected by load-shedding.</p></div>
+  </div>
+</section>
+
+<section id="explore" class="py-20 section-dark" aria-labelledby="ex-h">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid md:grid-cols-12 gap-10 items-start">
+      <div class="md:col-span-5">
+        <h2 id="ex-h" class="font-head text-4xl md:text-5xl mb-4">Winelands Weekends</h2>
+        <p class="text-lg mb-5">A working wine-farm base for exploring Paarl&#x27;s estates and restaurants.</p>
+        <ul class="ticks space-y-2"><li>On a working wine farm in the Winelands</li><li>Close to Paarl wine estates</li><li>A braai area at every cottage</li></ul>
+      </div>
+      <div class="md:col-span-7">
+        <p class="font-head text-7xl md:text-8xl leading-none">4.8<span class="text-3xl md:text-4xl"> / 5</span></p>
+        <p class="mt-2 text-lg">Sample guest rating for this demo</p>
+        <div class="grid sm:grid-cols-3 gap-4 mt-8"><figure class="quote p-6"><blockquote class="text-lg">“Exactly the quiet weekend we needed. We were in the hot water within an hour of arriving.”</blockquote><figcaption class="mt-3 text-sm">Thandeka, sample review</figcaption></figure><figure class="quote p-6"><blockquote class="text-lg">“Spotless, beautifully stocked and the host replied to every message within minutes.”</blockquote><figcaption class="mt-3 text-sm">Pieter, sample review</figcaption></figure><figure class="quote p-6"><blockquote class="text-lg">“We booked one night and stayed three. Already planning the next visit.”</blockquote><figcaption class="mt-3 text-sm">Aisha, sample review</figcaption></figure></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="py-20" aria-labelledby="faq-h">
+  <div class="max-w-3xl mx-auto px-6">
+    <h2 id="faq-h" class="font-head text-4xl md:text-5xl text-[var(--primary)] mb-8">Questions guests ask</h2>
+    <details class="faq"><summary class="font-head text-xl">Is the hot tub private?</summary><p class="mt-3 text-lg">Guests have access to a private wood-fired hot tub.</p></details><details class="faq"><summary class="font-head text-xl">What happens during load-shedding?</summary><p class="mt-3 text-lg">The units aren&#x27;t affected by load-shedding, so the lights and the kettle stay on.</p></details><details class="faq"><summary class="font-head text-xl">Are children welcome?</summary><p class="mt-3 text-lg">Yes, in most units. The Sunbird Suite and Manor House suit families. Vine Cottage Blanc is adults-only.</p></details><details class="faq"><summary class="font-head text-xl">What are check-in and check-out times?</summary><p class="mt-3 text-lg">Check-in is between 14:00 and 19:00, and check-out is by 10:00.</p></details><details class="faq"><summary class="font-head text-xl">Are there animals on the farm?</summary><p class="mt-3 text-lg">Yes, there are dogs on the premises, so please let us know if anyone in your group is nervous around dogs.</p></details>
+  </div>
+</section>
+
+<section id="book" class="py-20 section-cta" aria-labelledby="book-h">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-start">
+    <div>
+      <h2 id="book-h" class="font-head text-4xl md:text-5xl mb-4">Pick your cottage, light the fire, stay a while</h2>
+      <p class="text-lg mb-6">Send your dates and group size, and the host will suggest the unit that suits you best.</p>
+      <p class="text-lg">Prefer to call? <a class="underline" href="#book">021 000 0000 (demo)</a></p>
+    </div>
+    <form id="enquiry" class="formcard p-6 md:p-8 grid sm:grid-cols-2 gap-4" novalidate>
+      <label class="field sm:col-span-2"><span>Your name</span><input name="name" autocomplete="name" required></label>
+      <label class="field"><span>Arrive</span><input type="date" name="arrive" required></label>
+      <label class="field"><span>Depart</span><input type="date" name="depart" required></label>
+      <label class="field"><span>Guests</span><input type="number" name="guests" min="1" max="20" value="2" required></label>
+      <label class="field sm:col-span-2"><span>Cottage</span><select name="unit"><option>Not sure, please suggest</option><option>The Maple Room</option><option>Sunbird Suite</option><option>The Farm Manor House</option><option>Vine Cottage Rouge</option><option>Vine Cottage Blanc (adults only)</option></select></label>
+      <label class="field sm:col-span-2"><span>Anything else? (optional)</span><textarea name="note" rows="3"></textarea></label>
+      <p id="form-error" class="sm:col-span-2 text-sm font-bold" role="alert" hidden></p>
+      <button type="submit" class="btn btn-accent sm:col-span-2 justify-center">Send enquiry on WhatsApp</button>
+      <p class="sm:col-span-2 text-sm">Opens WhatsApp with your details filled in. Nothing is sent until you press send.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="py-12 footer">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-8 text-sm">
+    <div><p class="font-head text-2xl mb-2">Maple Lane Guesthouse</p><p>Paarl Winelands, Western Cape</p></div>
+    <div><p>021 000 0000 (demo number)</p><p>bookings@example.com</p><p class="mt-2">Check-in 14:00–19:00 · Check-out 10:00</p></div>
+    <div><p class="font-bold">Demo website by InterSacks Digital.</p><p class="mt-1">Maple Lane is a fictional business made up for this demo. Photos from Unsplash.</p></div>
+  </div>
+  <p class="max-w-6xl mx-auto px-6 mt-8 text-xs opacity-80">Photo by <a href="https://unsplash.com/@_varrdhan?utm_source=intersacks_demo&amp;utm_medium=referral">Harsh Vardhan Yadav</a> on <a href="https://unsplash.com/?utm_source=intersacks_demo&amp;utm_medium=referral">Unsplash</a> · Photo by <a href="https://unsplash.com/@axelfahr?utm_source=intersacks_demo&amp;utm_medium=referral">Axel Fahr</a> on <a href="https://unsplash.com/?utm_source=intersacks_demo&amp;utm_medium=referral">Unsplash</a> · Photo by <a href="https://unsplash.com/@dougglaslopez?utm_source=intersacks_demo&amp;utm_medium=referral">Douglas Lopez</a> on <a href="https://unsplash.com/?utm_source=intersacks_demo&amp;utm_medium=referral">Unsplash</a> · Photo by <a href="https://unsplash.com/@mintchap?utm_source=intersacks_demo&amp;utm_medium=referral">Brad Switzer</a> on <a href="https://unsplash.com/?utm_source=intersacks_demo&amp;utm_medium=referral">Unsplash</a> · Photo by <a href="https://unsplash.com/@toxicsmoker?utm_source=intersacks_demo&amp;utm_medium=referral">Toxic Smoker</a> on <a href="https://unsplash.com/?utm_source=intersacks_demo&amp;utm_medium=referral">Unsplash</a> · Photo by <a href="https://unsplash.com/@traveleroohlala?utm_source=intersacks_demo&amp;utm_medium=referral">Meg von Haartman</a> on <a href="https://unsplash.com/?utm_source=intersacks_demo&amp;utm_medium=referral">Unsplash</a></p>
+</footer>
+<div class="isd-demo-banner" role="note">Demo website by <a href="../../index.html">InterSacks Digital</a>. Maple Lane is a fictional business. <a href="../../contact.html">Want one like this? <span aria-hidden="true">→</span></a></div>
+</body>
+</html>

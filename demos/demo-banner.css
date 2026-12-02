@@ -1,0 +1,30 @@
+/* Shared "this is a demo" banner for pages under /demos/. */
+.isd-demo-banner{
+position:fixed;
+left:50%;
+bottom:14px;
+z-index:9999;
+transform:translateX(-50%);
+width:max-content;
+max-width:calc(100% - 24px);
+padding:9px 16px;
+border:2px solid #081423;
+border-radius:999px;
+background:#c8a15a;
+color:#081423;
+box-shadow:3px 3px 0 #081423;
+font:600 13px/1.4 'Manrope',system-ui,sans-serif;
+text-align:center}
+.isd-demo-banner a{
+color:#081423;
+font-weight:800;
+text-decoration:underline}
+.isd-demo-banner a:focus-visible{
+outline:3px solid #081423;
+outline-offset:2px}
+@media (max-width:520px){
+.isd-demo-banner{
+bottom:10px;
+font-size:12px;
+border-radius:14px}
+}

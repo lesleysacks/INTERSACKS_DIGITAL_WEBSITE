@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Summit Ridge Guest Farm &amp; Spa: a mountain spa retreat (demo website)</title>
+<meta name="description" content="A demo website by InterSacks Digital for Summit Ridge, a fictional guest farm and spa in the Cape Winelands mountains.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.intersacks.co.za/demos/summit-ridge/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="../demo-banner.css">
+<script src="demo.js" defer></script>
+</head>
+<body>
+<a href="#main" class="sr-only focus:not-sr-only">Skip to content</a>
+<header class="bg-transparent absolute top-0 inset-x-0 z-30 text-white">
+  <nav class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between" aria-label="Main">
+    <a href="#" class="font-head text-2xl leading-tight"><span class="md:hidden">Summit Ridge</span><span class="hidden md:inline">Summit Ridge Guest Farm &amp; Spa</span></a>
+    <ul class="hidden md:flex gap-8 items-center"><li><a href="#stay" class="navlink">Cottages</a></li><li><a href="#features" class="navlink">Spa</a></li><li><a href="#explore" class="navlink">Explore</a></li><li><a href="#faq" class="navlink">FAQ</a></li><li><a href="#book" class="btn btn-accent !py-2">Check availability</a></li></ul>
+    <button id="menu-btn" class="md:hidden p-2" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </nav>
+  <div id="menu" class="hidden md:hidden bg-[var(--bg)] text-[var(--text)] px-6 pb-6 shadow-lg">
+    <ul class="flex flex-col gap-3"><li><a href="#stay" class="navlink">Cottages</a></li><li><a href="#features" class="navlink">Spa</a></li><li><a href="#explore" class="navlink">Explore</a></li><li><a href="#faq" class="navlink">FAQ</a></li><li><a href="#book" class="btn btn-accent mt-2">Check availability</a></li></ul>
+  </div>
+</header>
+<main id="main">
+
+<section class="relative min-h-[88vh] flex items-end text-white overflow-hidden" aria-labelledby="hero-h">
+  <img src="img/photo-1781935047996-c34074ee9e81.webp" alt="Green vineyard and valley beneath a sunny mountain" class="absolute inset-0 w-full h-full object-cover" width="2000" height="1333">
+  <div class="absolute inset-0 hero-shade"></div>
+  <div class="relative w-full max-w-6xl mx-auto px-6 pt-28 pb-32 md:pt-32 md:pb-48">
+    <p class="text-base md:text-xl opacity-90 mb-4">Tucked into the Cape Winelands mountains</p>
+    <h1 id="hero-h" class="font-head text-[2.6rem] sm:text-5xl md:text-7xl leading-[1.05] max-w-3xl">A mountain spa retreat, 45 minutes from Cape Town</h1>
+    <p class="mt-6 text-lg md:text-xl max-w-xl opacity-95">Private garden cottages, a Balinese-style spa and mountain peaks on the horizon. Book direct with the owners, and bring the dog.</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="#book" class="btn btn-accent">Check availability</a>
+      <a href="#book" class="btn btn-ghost-light">WhatsApp us</a>
+    </div>
+  </div>
+  <svg class="ridge absolute bottom-0 left-0 w-full" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 160 L0 118 L170 58 L300 104 L470 22 L640 96 L760 64 L900 120 L1060 30 L1220 98 L1340 70 L1440 104 L1440 160 Z" fill="var(--bg)"/>
+  </svg>
+</section>
+
+<section class="py-20 section-alt" aria-labelledby="ps-h">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12">
+    <div>
+      <h2 id="ps-h" class="font-head text-3xl md:text-4xl mb-4 text-[var(--primary)]">Finding us used to mean digging through booking sites</h2>
+      <p class="text-lg leading-relaxed">Until now there was no single place to see the cottages, the spa and the farm together, or to talk to us before booking. Guests pieced it together from several listing sites, each telling a slightly different story.</p>
+    </div>
+    <div>
+      <h2 class="font-head text-3xl md:text-4xl mb-4 text-[var(--primary)]">Now it&#x27;s all in one place, and you can book direct</h2>
+      <p class="text-lg leading-relaxed">See every cottage, check dates and send an enquiry that reaches us on WhatsApp straight away. No middleman, and you get a real answer from the people who run the farm.</p>
+    </div>
+  </div>
+</section>
+
+<section id="stay" class="py-24" aria-labelledby="stay-h">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 id="stay-h" class="font-head text-4xl md:text-5xl text-[var(--primary)] max-w-2xl mb-14">Your cottage, your spa, mountains all around you.</h2>
+    <div id="features" class="space-y-20">
+    <article class="grid md:grid-cols-2 gap-8 md:gap-14 items-center">
+      <img src="img/photo-1792782418351-77a679ef408b.webp" alt="Wooden chairs on a cottage deck" class="w-full aspect-[4/3] object-cover rounded-sm " loading="lazy" width="1200" height="900">
+      <div>
+        <h3 class="font-head text-3xl md:text-4xl text-[var(--primary)] mb-3">Garden Cottages</h3>
+        <p class="text-lg leading-relaxed max-w-md">Four garden cottages and a master suite, each with a private veranda looking over the garden and a small vineyard.</p>
+      </div>
+    </article>
+    <article class="grid md:grid-cols-2 gap-8 md:gap-14 items-center">
+      <img src="img/photo-1600334089648-b0d9d3028eb2.webp" alt="Hot stone massage at a spa" class="w-full aspect-[4/3] object-cover rounded-sm md:order-2" loading="lazy" width="1200" height="900">
+      <div>
+        <h3 class="font-head text-3xl md:text-4xl text-[var(--primary)] mb-3">The Spa</h3>
+        <p class="text-lg leading-relaxed max-w-md">A Balinese-style spa on the property. Pair a treatment with the spa garden&#x27;s koi pond, spa bath and plunge pool.</p>
+      </div>
+    </article>
+    <article class="grid md:grid-cols-2 gap-8 md:gap-14 items-center">
+      <img src="img/photo-1787237849351-5dcba5f478c4.webp" alt="Swimming pool in a lush garden" class="w-full aspect-[4/3] object-cover rounded-sm " loading="lazy" width="1200" height="900">
+      <div>
+        <h3 class="font-head text-3xl md:text-4xl text-[var(--primary)] mb-3">Pool &amp; Gardens</h3>
+        <p class="text-lg leading-relaxed max-w-md">A seasonal pool, shaded lawns and quiet corners to read, nap or watch the light change on the peaks.</p>
+      </div>
+    </article>
+    <article class="grid md:grid-cols-2 gap-8 md:gap-14 items-center">
+      <img src="img/photo-1786376986308-19d78017462f.webp" alt="Mountain peaks under golden clouds at dusk, Western Cape" class="w-full aspect-[4/3] object-cover rounded-sm md:order-2" loading="lazy" width="1200" height="900">
+      <div>
+        <h3 class="font-head text-3xl md:text-4xl text-[var(--primary)] mb-3">Pets Welcome</h3>
+        <p class="text-lg leading-relaxed max-w-md">Travelling with your dog? Pets are welcome. Let us know when you book and we&#x27;ll suggest the best cottage.</p>
+      </div>
+    </article>
+    </div>
+    <p class="placeholder mt-14">Rates from R1,450 per night for two, with breakfast hampers on request. (Sample pricing for this demo.)</p>
+  </div>
+</section>
+
+<section id="explore" class="py-20 section-alt" aria-labelledby="ex-h">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid md:grid-cols-12 gap-10 items-start">
+      <div class="md:col-span-5">
+        <h2 id="ex-h" class="font-head text-4xl md:text-5xl mb-4">Winelands Base &amp; Celebrations</h2>
+        <p class="text-lg mb-5">A calm base for exploring the Winelands, and for small celebrations.</p>
+        <ul class="ticks space-y-2"><li>An easy drive to Paarl, Franschhoek and Stellenbosch</li><li>Pets welcome</li><li>Venue for small weddings, functions and getaways</li></ul>
+      </div>
+      <div class="md:col-span-7">
+        <p class="font-head text-7xl md:text-8xl leading-none">4.9<span class="text-3xl md:text-4xl"> / 5</span></p>
+        <p class="mt-2 text-lg">Sample guest rating for this demo</p>
+        <div class="grid sm:grid-cols-3 gap-4 mt-8"><figure class="quote p-6"><blockquote class="text-lg">“Exactly the quiet weekend we needed. We were in the hot water within an hour of arriving.”</blockquote><figcaption class="mt-3 text-sm">Thandeka, sample review</figcaption></figure><figure class="quote p-6"><blockquote class="text-lg">“Spotless, beautifully stocked and the host replied to every message within minutes.”</blockquote><figcaption class="mt-3 text-sm">Pieter, sample review</figcaption></figure><figure class="quote p-6"><blockquote class="text-lg">“We booked one night and stayed three. Already planning the next visit.”</blockquote><figcaption class="mt-3 text-sm">Aisha, sample review</figcaption></figure></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="py-20" aria-labelledby="faq-h">
+  <div class="max-w-3xl mx-auto px-6">
+    <h2 id="faq-h" class="font-head text-4xl md:text-5xl text-[var(--primary)] mb-8">Questions guests ask</h2>
+    <details class="faq"><summary class="font-head text-xl">How far are you from Cape Town?</summary><p class="mt-3 text-lg">About 45 minutes by car, in the mountains of the Cape Winelands, with Paarl and Franschhoek an easy drive away.</p></details><details class="faq"><summary class="font-head text-xl">Can I book spa treatments if I&#x27;m staying over?</summary><p class="mt-3 text-lg">Yes. Spa treatments are booked separately from your stay. Mention what you&#x27;d like when you enquire and we&#x27;ll schedule it for you.</p></details><details class="faq"><summary class="font-head text-xl">Are pets allowed?</summary><p class="mt-3 text-lg">Yes, pets are welcome. Please tell us when you book so we can place you in a suitable cottage.</p></details><details class="faq"><summary class="font-head text-xl">What are check-in and check-out times?</summary><p class="mt-3 text-lg">Check-in is from 14:00 and check-out is by 11:00.</p></details><details class="faq"><summary class="font-head text-xl">Do you host weddings or small functions?</summary><p class="mt-3 text-lg">Yes, the gardens can host small weddings, celebrations and team getaways. Send us your date and guest numbers for a quote.</p></details>
+  </div>
+</section>
+
+<section id="book" class="py-20 section-cta" aria-labelledby="book-h">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-start">
+    <div>
+      <h2 id="book-h" class="font-head text-4xl md:text-5xl mb-4">Your weekend in the mountains starts with one message</h2>
+      <p class="text-lg mb-6">Tell us your dates and how many guests. We usually reply the same day.</p>
+      <p class="text-lg">Prefer to call? <a class="underline" href="#book">021 000 0000 (demo)</a></p>
+    </div>
+    <form id="enquiry" class="formcard p-6 md:p-8 grid sm:grid-cols-2 gap-4" novalidate>
+      <label class="field sm:col-span-2"><span>Your name</span><input name="name" autocomplete="name" required></label>
+      <label class="field"><span>Arrive</span><input type="date" name="arrive" required></label>
+      <label class="field"><span>Depart</span><input type="date" name="depart" required></label>
+      <label class="field"><span>Guests</span><input type="number" name="guests" min="1" max="20" value="2" required></label>
+      <label class="check"><input type="checkbox" name="spa"> I'd like to book spa treatments</label>
+        <label class="check"><input type="checkbox" name="pet"> We're bringing a pet</label>
+      <label class="field sm:col-span-2"><span>Anything else? (optional)</span><textarea name="note" rows="3"></textarea></label>
+      <p id="form-error" class="sm:col-span-2 text-sm font-bold" role="alert" hidden></p>
+      <button type="submit" class="btn btn-accent sm:col-span-2 justify-center">Send enquiry on WhatsApp</button>
+      <p class="sm:col-span-2 text-sm">Opens WhatsApp with your details filled in. Nothing is sent until you press send.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="py-12 footer">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-8 text-sm">
+    <div><p class="font-head text-2xl mb-2">Summit Ridge Guest Farm &amp; Spa</p><p>Cape Winelands, Western Cape</p></div>
+    <div><p>021 000 0000 (demo number)</p><p>bookings@example.com</p><p class="mt-2">Check-in 14:00 · Check-out 11:00</p></div>
+    <div><p class="font-bold">Demo website by InterSacks Digital.</p><p class="mt-1">Summit Ridge is a fictional business made up for this demo. Photos from Unsplash.</p></div>
+  </div>
+  <p class="max-w-6xl mx-auto px-6 mt-8 text-xs opacity-80">Photo by <a href="https://unsplash.com/@alex_marchenko?utm_source=intersacks_demo&amp;utm_medium=referral">Alexey Marchenko</a> on <a href="https://unsplash.com/?utm_source=intersacks_demo&amp;utm_medium=referral">Unsplash</a> · Photo by <a href="https://unsplash.com/@andrew_swarga?utm_source=intersacks_demo&amp;utm_medium=referral">Andrew Swarga</a> on <a href="https://unsplash.com/?utm_source=intersacks_demo&amp;utm_medium=referral">Unsplash</a> · Photo by <a href="https://unsplash.com/@claybanks?utm_source=intersacks_demo&amp;utm_medium=referral">Clay Banks</a> on <a href="https://unsplash.com/?utm_source=intersacks_demo&amp;utm_medium=referral">Unsplash</a> · Photo by <a href="https://unsplash.com/@enginakyurt?utm_source=intersacks_demo&amp;utm_medium=referral">engin akyurt</a> on <a href="https://unsplash.com/?utm_source=intersacks_demo&amp;utm_medium=referral">Unsplash</a> · Photo by <a href="https://unsplash.com/@ommyjay?utm_source=intersacks_demo&amp;utm_medium=referral">Omar</a> on <a href="https://unsplash.com/?utm_source=intersacks_demo&amp;utm_medium=referral">Unsplash</a></p>
+</footer>
+<div class="isd-demo-banner" role="note">Demo website by <a href="../../index.html">InterSacks Digital</a>. Summit Ridge is a fictional business. <a href="../../contact.html">Want one like this? <span aria-hidden="true">→</span></a></div>
+</body>
+</html>
