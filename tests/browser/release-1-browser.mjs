@@ -183,7 +183,7 @@ check('resource search has no CSP violations', resources.violations.length === 0
 await resources.page.close();
 
 // 5. Guesthouse demos: their own CSP holds, no script errors, no outside requests except fonts.
-for (const slug of ['summit-ridge', 'maple-lane']) {
+for (const slug of ['summit-ridge', 'maple-lane', 'vineyard-dental', 'bright-smile']) {
   const demo = await open(`demos/${slug}/index.html`);
   check(`${slug} demo has no CSP violations`, demo.violations.length === 0, demo.violations.join(' | '));
   check(`${slug} demo has no script errors`, demo.errors.length === 0, demo.errors.join(' | '));

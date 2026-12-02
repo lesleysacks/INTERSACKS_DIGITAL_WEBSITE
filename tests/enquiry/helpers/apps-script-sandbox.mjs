@@ -102,8 +102,18 @@ export function load(options = {}) {
     ...options.properties
   };
   const scriptLock = createLock();
+  // A fixed clock in the middle of an hour, so the hourly rate-limit windows
+  // cannot roll over part-way through a test. Pass fixedNow to change it.
+  const fixedNow = options.fixedNow === undefined ? Date.UTC(2026, 10, 21, 8, 30, 0) : options.fixedNow;
+  class FixedDate extends Date {
+    constructor(...args) {
+      if (args.length) super(...args);
+      else super(fixedNow);
+    }
+    static now() { return fixedNow; }
+  }
   const sandbox = {
-    Date, JSON, Object, String, Number, Array, Math, RegExp, parseInt, isNaN,
+    Date: FixedDate, JSON, Object, String, Number, Array, Math, RegExp, parseInt, isNaN,
     console: { log(message) { logs.push(String(message)); } },
     SpreadsheetApp: {
       openById(id) {
