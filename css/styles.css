@@ -1895,12 +1895,16 @@ grid-template-columns:1fr}
 width:100%;
 max-width:620px;
 margin:56px auto 0}
+/* Keep the floating cards off the founder's face when the hero stacks. */
+.float-card-2{
+top:250px}
 }
 @media (max-width:760px){
 .hero-playful h1{
 font-size:clamp(38px,11vw,52px)}
 .hero-stage{
 height:360px;
+max-width:440px;
 margin-top:40px}
 .hero-photo{
 left:34%;
@@ -1923,7 +1927,8 @@ bottom:6px;
 width:44%}
 .float-card-2{
 right:-2%;
-top:120px;
+top:auto;
+bottom:22px;
 width:40%}
 .float-card-3{
 display:none}
