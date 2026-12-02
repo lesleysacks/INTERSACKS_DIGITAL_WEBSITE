@@ -155,3 +155,29 @@ test('Release 2: homepage hero, ticker and motion script are accessible and CSP-
   const css = read('css/styles.css');
   assert.match(css, /@media \(prefers-reduced-motion:no-preference\)\{[\s\S]*playful-ticker/);
 });
+
+test('Release 2: guesthouse demos are fictional, hidden from search, self-contained and linked from Work', () => {
+  // Names, places and numbers of the real businesses the original pitches were made for.
+  const REAL = ['5 Mountains', 'Five Mountains', 'Bain', 'Wellington', 'R301', 'Autumn Lane', 'Herfslaan', 'Minie', 'Sonstraal',
+    'Soleil', 'Héritage', 'Porto', 'LekkeSlaap', 'BDC', '833102796', '833579596', '835783362', '83 310', '83 357', '83 578', 'place_id', 'google.com/maps', 'wa.me', 'tel:'];
+  const work = read('work.html');
+  for (const slug of ['summit-ridge', 'maple-lane']) {
+    const page = read(`demos/${slug}/index.html`);
+    const script = read(`demos/${slug}/demo.js`);
+    for (const word of REAL) assert.equal(page.includes(word) || script.includes(word), false, `${slug} contains ${word}`);
+    assert.match(page, /<meta name="robots" content="noindex, nofollow">/);
+    assert.match(page, /<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self';[^"]*form-action 'none'">/);
+    assert.equal(/analytics\.js|googletagmanager|cdn\.tailwindcss|images\.unsplash\.com/.test(page), false, slug);
+    assert.equal(/<script(?![^>]*\bsrc=)[^>]*>/.test(page), false, `${slug} has an inline script`);
+    assert.equal(/\son[a-z]+="/i.test(page), false, `${slug} has an inline event handler`);
+    assert.match(page, /class="isd-demo-banner"[^>]*>Demo website by <a href="\.\.\/\.\.\/index\.html">InterSacks Digital<\/a>\. [^<]+ is a fictional business\./);
+    assert.match(page, /Photos from Unsplash/);
+    assert.equal(/>[^<]*\[[^<]*</.test(page), false, `${slug} shows a [placeholder]`);
+    assert.equal(/window\.open|location\.href\s*=/.test(script), false, `${slug} script navigates away`);
+    for (const src of page.match(/src="img\/[^"]+"/g) || []) assert.ok(existsSync(root + `demos/${slug}/` + src.slice(5, -1)), src);
+    assert.match(work, new RegExp(`href="demos/${slug}/index\\.html" target="_blank" rel="noopener noreferrer"`));
+    assert.ok(existsSync(root + `assets/images/projects/${slug}.webp`));
+  }
+  assert.equal(read('sitemap.xml').includes('/demos/'), false);
+  assert.match(read('privacy.html'), /demo websites under \/demos\/ do not/);
+});

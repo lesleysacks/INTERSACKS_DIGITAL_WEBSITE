@@ -641,7 +641,7 @@ const workContent = await evaluate(`(() => {
   };
 })()`);
 assert(workContent.featured.join('|') === 'Generative A.I — Industrial Automation|Sticky Notes Capstone|WonderCubs Studio — In Development', 'Featured Work uses the specified order and status');
-assert(workContent.recent.join('|') === 'Sparkle & Co. Cleaning|CoolFlow Air|Corner Cellar|Evergreen Memorial Services', 'Demo websites show one per industry under fictional names');
+assert(workContent.recent.join('|') === 'Summit Ridge Guest Farm & Spa|Maple Lane Guesthouse|Sparkle & Co. Cleaning|CoolFlow Air|Corner Cellar|Evergreen Memorial Services', 'Demo websites list the two guesthouse demos first, then one per other industry, all under fictional names');
 assert(workContent.software.join('|') === 'Invoice Generator|Quote Generator|Job Card Generator|WhatsApp Order Builder', 'Software & Automation contains all four working browser tools in order');
 assert(workContent.jobCardLink === 'Open Live Tool ↗' && /Job Card Generator/.test(workContent.jobCardImage), 'Job Card Work card uses the correct local tool link and meaningful screenshot alt text');
 assert(workContent.orderBuilderLink === 'Open Live Tool ↗' && /WhatsApp Order Builder/.test(workContent.orderBuilderImage), 'WhatsApp Order Builder Work card uses the correct local tool link and meaningful screenshot alt text');

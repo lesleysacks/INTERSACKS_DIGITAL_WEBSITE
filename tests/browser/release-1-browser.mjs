@@ -182,7 +182,17 @@ check('resource search Enter does not reload the page', await resources.page.eva
 check('resource search has no CSP violations', resources.violations.length === 0, resources.violations.join(' | '));
 await resources.page.close();
 
-// 5. The removed CV is no longer served.
+// 5. Guesthouse demos: their own CSP holds, no script errors, no outside requests except fonts.
+for (const slug of ['summit-ridge', 'maple-lane']) {
+  const demo = await open(`demos/${slug}/index.html`);
+  check(`${slug} demo has no CSP violations`, demo.violations.length === 0, demo.violations.join(' | '));
+  check(`${slug} demo has no script errors`, demo.errors.length === 0, demo.errors.join(' | '));
+  const images = await demo.page.evaluate(() => [...document.images].map((image) => image.getAttribute('src')));
+  check(`${slug} demo images are self-hosted`, images.length > 0 && images.every((src) => src.startsWith('img/')), JSON.stringify(images));
+  await demo.page.close();
+}
+
+// 6. The removed CV is no longer served.
 const cv = await context.newPage();
 const response = await cv.goto(`${ORIGIN}/assets/L.S%20CV%202026.pdf`);
 check('the personal CV is not published', response.status() === 404, String(response.status()));
