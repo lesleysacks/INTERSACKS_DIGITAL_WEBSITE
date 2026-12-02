@@ -816,3 +816,10 @@
     transition: none;
   }
 }
+
+/* Small gold labels on white and cream cards use the darker gold so they stay readable (WCAG AA). */
+.type-card .resource-kicker,
+.snippet-card .resource-kicker,
+.starter-card:not(.starter-card-cta) .resource-kicker {
+  color: var(--gold-dark);
+}

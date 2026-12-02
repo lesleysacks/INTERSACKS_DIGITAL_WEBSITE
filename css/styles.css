@@ -2029,3 +2029,5 @@ from{transform:scale(1.07)}}
 .page-hero::before,.resource-hero::before{
 background:linear-gradient(180deg,rgba(8,20,35,.9) 0%,rgba(8,20,35,.82) 100%)}
 }
+/* Links inside running text are underlined, so they are not told apart by colour alone. */
+.breadcrumbs a,.page-hero p a,.resource-hero p a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
