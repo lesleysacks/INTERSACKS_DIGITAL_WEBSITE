@@ -12,7 +12,6 @@ const primary = [
   'about.html',
   'services.html',
   'work.html',
-  'process.html',
   'contact.html',
   'resources.html',
   'privacy.html'
@@ -26,8 +25,7 @@ const tools = [
 const noindex = [
   'payments.html',
   '404.html',
-  'assets/templates/greeting-cards/birthday-card-template.html',
-  'assets/templates/greeting-cards/valentine-card-template.html'
+  'process.html'
 ];
 
 const titles = new Map();
@@ -96,9 +94,11 @@ if (/Disallow:\s*\/\s*$/m.test(robots)) fail('robots.txt blocks the whole site')
 
 const sitemap = read('sitemap.xml');
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-if (locs.length !== 12) fail(`sitemap has ${locs.length} URLs`);
+if (locs.length !== 11) fail(`sitemap has ${locs.length} URLs`);
 if (!locs.includes('https://www.intersacks.co.za/privacy.html')) fail('sitemap is missing the privacy page');
-if (locs.some((loc) => loc.includes('payments.html') || loc.includes('404'))) fail('sitemap includes a noindex page');
+if (locs.some((loc) => loc.includes('payments.html') || loc.includes('404') || loc.includes('process.html'))) fail('sitemap includes a noindex page');
+const processStub = read('process.html');
+if (!processStub.includes('url=services.html#how-it-works') || !read('services.html').includes('id="how-it-works"')) fail('process.html should redirect to services.html#how-it-works');
 for (const loc of locs) {
   if (!loc.startsWith('https://www.intersacks.co.za/')) fail(`sitemap URL is off-domain: ${loc}`);
   const relative = loc.replace('https://www.intersacks.co.za/', '') || 'index.html';
@@ -142,7 +142,7 @@ for (const phrase of [
   if (!privacy.includes(phrase)) fail(`privacy.html is missing ${phrase}`);
 }
 if (/we comply|POPIA compliant|fully compliant|cookies are disabled|consent mode/i.test(privacy)) fail('privacy.html claims compliance or a consent control the site does not have');
-for (const file of ['index.html', 'about.html', 'services.html', 'work.html', 'process.html', 'contact.html', 'resources.html', '404.html', 'payments.html', 'privacy.html']) {
+for (const file of ['index.html', 'about.html', 'services.html', 'work.html', 'contact.html', 'resources.html', '404.html', 'payments.html', 'privacy.html']) {
   if (!read(file).includes('href="privacy.html"')) fail(`${file} is missing the privacy link`);
 }
 for (const file of tools) {

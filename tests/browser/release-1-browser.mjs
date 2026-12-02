@@ -27,7 +27,7 @@ const { chromium } = require('playwright');
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const ORIGIN = 'https://www.intersacks.co.za';
-const PAGES = ['index.html', 'about.html', 'services.html', 'work.html', 'resources.html', 'process.html', 'contact.html', 'privacy.html', 'payments.html', '404.html'];
+const PAGES = ['index.html', 'about.html', 'services.html', 'work.html', 'resources.html', 'contact.html', 'privacy.html', 'payments.html', '404.html'];
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpeg': 'image/jpeg', '.jpg': 'image/jpeg', '.png': 'image/png', '.txt': 'text/plain', '.xml': 'application/xml' };
 const PII = ['Audit Tester', 'audit.tester@example.com', '082 555 0101', '0825550101', 'Tester Studio', 'confidential project text'];
 

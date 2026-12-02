@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const read = (file) => readFileSync(root + file, 'utf8');
-const SITE_PAGES = ['index.html', 'about.html', 'services.html', 'work.html', 'resources.html', 'process.html', 'contact.html', 'privacy.html', 'payments.html', '404.html'];
+const SITE_PAGES = ['index.html', 'about.html', 'services.html', 'work.html', 'resources.html', 'contact.html', 'privacy.html', 'payments.html', '404.html'];
 
 // GitHub Pages publishes every tracked file except dot-files (Jekyll default).
 function publishedFiles() {
@@ -74,8 +74,8 @@ test('the privacy notice matches what the code does', () => {
     assert.ok(privacy.includes(phrase), phrase);
   }
   assert.doesNotMatch(privacy, /we comply|POPIA compliant|fully compliant|cookies are disabled|consent mode/i);
-  // The notice says the payments notice, 404 page and greeting cards do not load the tag.
-  for (const file of ['payments.html', '404.html', 'assets/templates/greeting-cards/birthday-card-template.html', 'assets/templates/greeting-cards/valentine-card-template.html']) {
+  // The notice says the payments notice and the 404 page do not load the tag.
+  for (const file of ['payments.html', '404.html', 'process.html']) {
     assert.equal(read(file).includes('analytics.js'), false, file);
   }
   // The notice version on the form matches the notice's date.
@@ -106,4 +106,52 @@ test('site pages carry one CSP that keeps the enquiry form unrestricted and bloc
     assert.equal(/<script(?![^>]*(\bsrc=|type="application\/ld\+json"))[^>]*>/i.test(html), false, `${page} has an inline script`);
     assert.ok(html.indexOf('Content-Security-Policy') < html.indexOf('<script'), `${page}: CSP must come before the first script`);
   }
+});
+
+test('Release 2: removed pages and sections stay removed, and navigation is consistent', () => {
+  const stub = read('process.html');
+  assert.match(stub, /<meta http-equiv="refresh" content="0; url=services\.html#how-it-works">/);
+  assert.match(stub, /<meta name="robots" content="noindex, follow">/);
+  assert.match(stub, /<meta http-equiv="Content-Security-Policy"/);
+  assert.equal(/<script/i.test(stub), false);
+  assert.match(read('services.html'), /<section class="process section-pad" id="how-it-works"/);
+  assert.equal(read('sitemap.xml').includes('process.html'), false);
+  for (const page of SITE_PAGES) {
+    const html = read(page);
+    const navs = html.match(/<nav class="(desktop|mobile)-nav"[\s\S]*?<\/nav>/g) || [];
+    assert.equal(navs.length, 2, page);
+    for (const nav of navs) {
+      assert.equal(nav.includes('process.html'), false, `${page} nav links to process.html`);
+      assert.equal(nav.includes('resources.html'), false, `${page} nav links to resources.html`);
+    }
+    assert.match(html, /<footer[\s\S]*href="resources\.html"[^>]*>Free tools<\/a>/, `${page} footer is missing Free tools`);
+    assert.equal(/href="process\.html"/.test(html), false, `${page} still links to process.html`);
+  }
+  const files = execFileSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' });
+  assert.equal(/greeting-cards|cay-accessories|lees-salon|valentine|birthday-card/.test(files), false);
+  const work = read('work.html');
+  for (const gone of ['Cay Accessories', 'Lee’s Nail It Salon', 'Greeting Card', 'SNA Cleaning Services', 'AJ Air Systems', 'Ultimate Liquors', 'D’vine Funeral Home']) {
+    assert.equal(work.includes(gone) || read('index.html').includes(gone), false, gone);
+  }
+  assert.equal(/github\.com\/lesleysacks\/(SNA_CLEANING_SERVICES|AJ-Airconditioning|Ultimate_liquor|Divine-funerals)/.test(work), false);
+  const home = read('index.html');
+  for (const gone of ['class="intro section-pad"', 'id="process"', 'class="why section-pad"']) assert.equal(home.includes(gone), false, gone);
+});
+
+test('Release 2: homepage hero, ticker and motion script are accessible and CSP-safe', () => {
+  const home = read('index.html');
+  assert.match(home, /<img src="assets\/images\/lesley-sacks-founder\.webp" alt="[^"]+"/);
+  assert.match(home, /<section class="ticker" aria-label="[^"]+">\s*<ul class="visually-hidden">(<li>[^<]+<\/li>){5}<\/ul>/);
+  assert.match(home, /<div class="ticker-band" aria-hidden="true">/);
+  assert.match(home, /<script src="js\/playful\.js" defer><\/script>/);
+  for (const img of home.match(/<img class="doodle[^>]*>/g) || []) {
+    assert.match(img, /alt=""/);
+    assert.match(img, /aria-hidden="true"/);
+  }
+  for (const card of home.match(/<a class="float-card[^>]*>/g) || []) assert.match(card, /aria-label="[^"]+"/);
+  const script = read('js/playful.js');
+  assert.match(script, /prefers-reduced-motion: reduce/);
+  assert.equal(/innerHTML|eval\(|new Function/.test(script), false);
+  const css = read('css/styles.css');
+  assert.match(css, /@media \(prefers-reduced-motion:no-preference\)\{[\s\S]*playful-ticker/);
 });

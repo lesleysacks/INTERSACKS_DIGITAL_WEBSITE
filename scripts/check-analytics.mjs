@@ -116,12 +116,12 @@ await evaluate(`(() => { const link = [...document.querySelectorAll('a')].find((
 const workQuotes = (await events()).filter((event) => event.name === 'quote_request_click');
 if (workQuotes.length !== 1 || workQuotes[0].params.link_location !== 'hero') fail(`Work quote event was ${JSON.stringify(workQuotes)}`);
 
-await goto('process.html');
-await evaluate(`(() => { const link = [...document.querySelectorAll('a')].find((item) => /quote request/i.test(item.textContent || '')); if (!link) return false; link.click(); return true; })()`);
+await goto('services.html');
+await evaluate(`(() => { const link = [...document.querySelectorAll('#how-it-works a')].find((item) => /quote request/i.test(item.textContent || '')); if (!link) return false; link.click(); return true; })()`);
 const processQuotes = (await events()).filter((event) => event.name === 'quote_request_click');
-if (processQuotes.length !== 1 || processQuotes[0].params.link_location !== 'page') fail(`Process quote event was ${JSON.stringify(processQuotes)}`);
+if (processQuotes.length !== 1 || processQuotes[0].params.link_location !== 'page') fail(`How-it-works quote event was ${JSON.stringify(processQuotes)}`);
 
-const pages = ['about.html', 'work.html', 'process.html', 'resources.html', 'privacy.html', 'assets/invoice_generator.html', 'assets/quote_generator.html', 'assets/job_card_generator.html', 'assets/whatsapp_order_builder.html'];
+const pages = ['about.html', 'work.html', 'resources.html', 'privacy.html', 'assets/invoice_generator.html', 'assets/quote_generator.html', 'assets/job_card_generator.html', 'assets/whatsapp_order_builder.html'];
 for (const page of pages) {
   await goto(page);
   const src = page.startsWith('assets/') ? '../js/analytics.js' : 'js/analytics.js';
