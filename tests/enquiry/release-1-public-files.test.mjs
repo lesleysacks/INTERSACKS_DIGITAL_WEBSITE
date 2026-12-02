@@ -214,3 +214,14 @@ test('Release 2: photo heroes, image-only industry gallery, no loader, CSS page 
   const script = read('js/script.js');
   assert.equal(/location\.assign|page-leaving|setTimeout/.test(script), false, 'links are not delayed by script');
 });
+
+test('Release 2: homepage screenshots enlarge on click without becoming links', () => {
+  const home = read('index.html');
+  assert.equal((home.match(/<script src="js\/zoom\.js" defer><\/script>/g) || []).length, 1);
+  const zoom = read('js/zoom.js');
+  assert.match(zoom, /\.industry-shot, \.float-inner/);
+  assert.match(zoom, /showModal\(\)/);
+  assert.match(zoom, /setAttribute\('role', 'button'\)/);
+  assert.equal(/<a\b|location\.|window\.open|innerHTML/.test(zoom), false, 'zoom opens a dialog only, never navigates');
+  assert.match(read('css/styles.css'), /\.zoom-dialog::backdrop/);
+});
