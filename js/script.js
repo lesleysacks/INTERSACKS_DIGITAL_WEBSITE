@@ -1,66 +1,13 @@
 document.documentElement.classList.add('js');
 
-const HOMEPAGE_LOADER_KEY = 'intersacks-loader-shown';
-
-const isHomepage = () => {
-  const path = window.location.pathname.replace(/\/+$/, '');
-  return path === '' || path === '/' || /\/index\.html?$/i.test(path);
+// Runs once the page's HTML is ready, including when the script is added
+// after that moment.
+const whenReady = (start) => {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 };
 
-const revealPage = (loader) => {
-  const root = document.documentElement;
-  root.classList.add('page-ready');
-  if (!loader) {
-    return;
-  }
-
-  if (loader.classList.contains('is-hidden')) return;
-  loader.classList.add('is-hidden');
-  loader.setAttribute('aria-hidden', 'true');
-  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const removeDelay = reduceMotion ? 0 : 450;
-  window.setTimeout(() => {
-    loader.hidden = true;
-    loader.remove();
-  }, removeDelay);
-};
-
-document.addEventListener('DOMContentLoaded', () => {
-  const root = document.documentElement;
-  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const loader = document.getElementById('site-loader');
-
-  if (loader && isHomepage()) {
-    let shouldShowLoader = true;
-    try {
-      shouldShowLoader = !(window.sessionStorage && window.sessionStorage.getItem(HOMEPAGE_LOADER_KEY) === 'true');
-    } catch (error) {
-      shouldShowLoader = true;
-    }
-
-    if (!shouldShowLoader) {
-      loader.hidden = true;
-      loader.remove();
-      root.classList.add('page-ready');
-    } else {
-      try {
-        window.sessionStorage.setItem(HOMEPAGE_LOADER_KEY, 'true');
-      } catch (error) {
-        // A blocked sessionStorage should not break the homepage.
-      }
-
-      const dismissLoader = () => revealPage(loader);
-      const safetyTimeout = window.setTimeout(dismissLoader, 2500);
-      const delay = reduceMotion ? 0 : 1000;
-      window.setTimeout(() => {
-        window.clearTimeout(safetyTimeout);
-        dismissLoader();
-      }, delay);
-    }
-  } else {
-    root.classList.add('page-ready');
-  }
-
+whenReady(() => {
   // Keep the compact mobile navigation accessible and predictable.
   const toggle = document.querySelector('.menu-toggle');
   const menu = document.querySelector('.mobile-nav');
@@ -120,51 +67,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const year = document.querySelector('#year');
   if (year) year.textContent = new Date().getFullYear();
 
-  // Fade only between the site's primary HTML pages. Excluded link types retain
-  // their native browser behaviour, including downloads and new-tab links.
-  const internalPages = new Set([
-    'index.html', 'about.html', 'services.html', 'work.html',
-    'resources.html', 'contact.html'
-  ]);
-  let navigationTimer = null;
-
-  document.addEventListener('click', (event) => {
-    const link = event.target.closest('a');
-    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
-    const href = (link.getAttribute('href') || '').trim();
-    if (!href || href.startsWith('#') || link.hasAttribute('download')) return;
-    if (link.target && link.target.toLowerCase() !== '_self') return;
-    if (/^(mailto:|tel:)/i.test(href)) return;
-
+  // Page transitions are handled in CSS (@view-transition), so links are never
+  // delayed. To make the next page feel instant, fetch it in the background the
+  // first time the visitor points at or touches a link to one of the site's
+  // own pages.
+  const prefetched = new Set();
+  const prefetch = (event) => {
+    const link = event.target.closest && event.target.closest('a[href]');
+    if (!link || link.hasAttribute('download')) return;
     let destination;
     try { destination = new URL(link.href, window.location.href); } catch { return; }
-    if (!['http:', 'https:'].includes(destination.protocol) || destination.origin !== window.location.origin) return;
-    if (/^(wa\.me|(?:www\.)?whatsapp\.com|api\.whatsapp\.com)$/i.test(destination.hostname)) return;
-
-    const pageName = destination.pathname.split('/').pop() || 'index.html';
-    if (!internalPages.has(pageName)) return;
-    if (destination.pathname === window.location.pathname && destination.search === window.location.search && destination.hash) return;
-    if (reduceMotion) return;
-    if (navigationTimer !== null) {
-      event.preventDefault();
-      return;
-    }
-
-    event.preventDefault();
-    root.classList.add('page-leaving');
-    root.classList.remove('page-ready');
-    navigationTimer = window.setTimeout(() => {
-      navigationTimer = null;
-      window.location.assign(destination.href);
-    }, 180);
-  });
-
-  // A page restored from the back/forward cache should be usable immediately.
-  window.addEventListener('pageshow', () => {
-    if (navigationTimer !== null) window.clearTimeout(navigationTimer);
-    navigationTimer = null;
-    root.classList.remove('page-leaving');
-    root.classList.add('page-ready');
-  });
+    if (destination.origin !== window.location.origin || !/\.html$|\/$/.test(destination.pathname)) return;
+    if (destination.pathname === window.location.pathname || prefetched.has(destination.pathname)) return;
+    prefetched.add(destination.pathname);
+    const hint = document.createElement('link');
+    hint.rel = 'prefetch';
+    hint.href = destination.pathname;
+    document.head.appendChild(hint);
+  };
+  document.addEventListener('pointerover', prefetch, { passive: true });
+  document.addEventListener('touchstart', prefetch, { passive: true });
 });
