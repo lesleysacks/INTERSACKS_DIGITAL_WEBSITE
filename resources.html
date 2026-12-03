@@ -176,7 +176,7 @@
             <p class="eyebrow gold-eyebrow"><span></span> Browser tools</p>
             <h2>Open, use,<br><i>get the job done.</i></h2>
           </div>
-          <p>Useful InterSacks tools that work directly in the browser and require no installation.</p>
+          <p>Eight free tools that run in your browser. Nothing to install, no sign-up, and nothing you type is uploaded.</p>
         </div>
 
         <div class="tool-grid">
@@ -199,6 +199,26 @@
             <span class="tool-number">04</span><span class="resource-kicker">SALES</span>
             <h3>WhatsApp Order Builder</h3><p>Turn selected items into a structured WhatsApp order without needing a backend.</p>
             <a href="assets/whatsapp_order_builder.html">Open tool <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="tool-card resource-card" data-resource-card data-category="tools client" data-search="vat 15 calculator markup margin profit hourly rate freelancer pricing browser tool">
+            <span class="tool-number">05</span><span class="resource-kicker">CALCULATORS <span class="new-badge">New</span></span>
+            <h3>Business Calculators</h3><p>Add or remove 15% VAT, compare markup with margin, and work out the hourly rate you need to charge.</p>
+            <a href="assets/business_calculators.html">Open tool <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="tool-card resource-card" data-resource-card data-category="tools client" data-search="whatsapp wa.me click to chat link qr code generator png svg flyer browser tool">
+            <span class="tool-number">06</span><span class="resource-kicker">MARKETING <span class="new-badge">New</span></span>
+            <h3>WhatsApp Link &amp; QR Code</h3><p>Make a click-to-chat link and a print-ready QR code for your counter, flyers or business cards.</p>
+            <a href="assets/whatsapp_link_qr.html">Open tool <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="tool-card resource-card" data-resource-card data-category="tools client" data-search="email signature gmail outlook business card print brand browser tool">
+            <span class="tool-number">07</span><span class="resource-kicker">BRANDING <span class="new-badge">New</span></span>
+            <h3>Email Signature &amp; Business Card</h3><p>Type your details once, copy a clean signature into Gmail or Outlook, and print ten matching cards.</p>
+            <a href="assets/email_signature_card.html">Open tool <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="tool-card resource-card" data-resource-card data-category="tools client" data-search="price list menu service menu salon cafe trades rates print pdf browser tool">
+            <span class="tool-number">08</span><span class="resource-kicker">SALES <span class="new-badge">New</span></span>
+            <h3>Price List &amp; Menu Builder</h3><p>Start from a salon, trades or café example, set your prices, then print it or save it as a PDF.</p>
+            <a href="assets/price_list_builder.html">Open tool <span aria-hidden="true">↗</span></a>
           </article>
         </div>
       </div>
@@ -359,6 +379,121 @@ if __name__ == "__main__":
     done, skipped = convert_images(args.folder, args.quality, args.overwrite)
     print(f"Converted: {done} | Skipped: {skipped}")</code></pre></details>
           </article>
+        </div>
+        <div class="script-library" aria-labelledby="script-library-title">
+          <div class="script-library-intro">
+            <h3 id="script-library-title">Script library</h3>
+            <p>Eleven more ready-to-run scripts for everyday business jobs. Each one explains itself with <code>--help</code>, and none of them changes or overwrites your originals unless you ask it to.</p>
+            <p class="script-setup">New to Python? Install it from <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">python.org</a>, then add the extras once: <code>pip install Pillow pypdf openpyxl</code></p>
+          </div>
+          <div class="script-group" data-resource-section>
+            <div class="script-group-head"><h4>Business admin</h4><p>Less paperwork, fewer copy-paste mistakes.</p></div>
+            <div class="script-grid">
+              <article class="script-card resource-card" data-resource-card data-category="code" data-search="python script merge combine join pdf files quote invoice statements pypdf">
+                <span class="resource-kicker">PYTHON / BUSINESS ADMIN</span>
+                <h5>Merge PDFs</h5>
+                <p>Join quotes, terms and invoices into one PDF, or every PDF in a folder in name or date order.</p>
+                <p class="script-needs"><span>Needs</span> pypdf</p>
+                <code class="script-cmd">python merge_pdfs.py quote.pdf terms.pdf -o pack.pdf</code>
+                <a href="assets/resources/python/merge_pdfs.py" download>Download merge_pdfs.py</a>
+              </article>
+              <article class="script-card resource-card" data-resource-card data-category="code" data-search="python script rename invoices receipts scans files date bookkeeping tidy">
+                <span class="resource-kicker">PYTHON / BUSINESS ADMIN</span>
+                <h5>Tidy invoice file names</h5>
+                <p>Rename scans and receipts to 2026-03-14_receipt_001.pdf using the date inside the PDF. Shows a preview first.</p>
+                <p class="script-needs"><span>Needs</span> Standard library (pypdf optional)</p>
+                <code class="script-cmd">python rename_invoices.py receipts/ --prefix receipt</code>
+                <a href="assets/resources/python/rename_invoices.py" download>Download rename_invoices.py</a>
+              </article>
+              <article class="script-card resource-card" data-resource-card data-category="code" data-search="python script invoices csv spreadsheet batch billing vat bank details html print">
+                <span class="resource-kicker">PYTHON / BUSINESS ADMIN</span>
+                <h5>Invoices from a spreadsheet</h5>
+                <p>Turn rows in a CSV into one printable invoice per client, with optional 15% VAT and your bank details.</p>
+                <p class="script-needs"><span>Needs</span> Standard library</p>
+                <code class="script-cmd">python invoices_from_csv.py march.csv --business &quot;Your Co&quot; --vat</code>
+                <a href="assets/resources/python/invoices_from_csv.py" download>Download invoices_from_csv.py</a>
+              </article>
+            </div>
+          </div>
+          <div class="script-group" data-resource-section>
+            <div class="script-group-head"><h4>Website checks</h4><p>Catch problems before your customers do.</p></div>
+            <div class="script-grid">
+              <article class="script-card resource-card" data-resource-card data-category="code" data-search="python script broken links 404 missing images anchors website crawler checker">
+                <span class="resource-kicker">PYTHON / WEBSITE CHECKS</span>
+                <h5>Broken link checker</h5>
+                <p>Finds dead links, missing images and #anchors that go nowhere, on a live website or a folder of HTML files.</p>
+                <p class="script-needs"><span>Needs</span> Standard library</p>
+                <code class="script-cmd">python check_links.py https://www.example.co.za</code>
+                <a href="assets/resources/python/check_links.py" download>Download check_links.py</a>
+              </article>
+              <article class="script-card resource-card" data-resource-card data-category="code" data-search="python script seo audit title meta description h1 alt text google search report csv">
+                <span class="resource-kicker">PYTHON / WEBSITE CHECKS</span>
+                <h5>SEO health check</h5>
+                <p>Checks every page's title, meta description, h1, image alt text and heavy images, and saves a CSV report.</p>
+                <p class="script-needs"><span>Needs</span> Standard library</p>
+                <code class="script-cmd">python seo_audit.py ./my-site</code>
+                <a href="assets/resources/python/seo_audit.py" download>Download seo_audit.py</a>
+              </article>
+            </div>
+          </div>
+          <div class="script-group" data-resource-section>
+            <div class="script-group-head"><h4>Data &amp; spreadsheets</h4><p>Clean data in, useful numbers out.</p></div>
+            <div class="script-grid">
+              <article class="script-card resource-card" data-resource-card data-category="code" data-search="python script contacts clean duplicates phone numbers +27 email crm whatsapp mailchimp import csv">
+                <span class="resource-kicker">PYTHON / DATA &AMP; SPREADSHEETS</span>
+                <h5>Clean a contact list</h5>
+                <p>Tidies names, turns 082 numbers into +27 format, fixes emails and removes duplicates before an import.</p>
+                <p class="script-needs"><span>Needs</span> Standard library</p>
+                <code class="script-cmd">python clean_contacts.py contacts.csv</code>
+                <a href="assets/resources/python/clean_contacts.py" download>Download clean_contacts.py</a>
+              </article>
+              <article class="script-card resource-card" data-resource-card data-category="code" data-search="python script excel xlsx csv convert sheets openpyxl spreadsheet">
+                <span class="resource-kicker">PYTHON / DATA &AMP; SPREADSHEETS</span>
+                <h5>Excel to CSV</h5>
+                <p>Saves every sheet of an .xlsx workbook as its own CSV file, with formulas as values and tidy dates.</p>
+                <p class="script-needs"><span>Needs</span> openpyxl</p>
+                <code class="script-cmd">python excel_to_csv.py stock.xlsx</code>
+                <a href="assets/resources/python/excel_to_csv.py" download>Download excel_to_csv.py</a>
+              </article>
+              <article class="script-card resource-card" data-resource-card data-category="code" data-search="python script sales report monthly totals best sellers yoco shopify export csv growth">
+                <span class="resource-kicker">PYTHON / DATA &AMP; SPREADSHEETS</span>
+                <h5>Monthly sales summary</h5>
+                <p>Reads a Yoco, Shopify or bank export and prints monthly totals, growth and your best sellers.</p>
+                <p class="script-needs"><span>Needs</span> Standard library</p>
+                <code class="script-cmd">python sales_summary.py yoco-export.csv</code>
+                <a href="assets/resources/python/sales_summary.py" download>Download sales_summary.py</a>
+              </article>
+            </div>
+          </div>
+          <div class="script-group" data-resource-section>
+            <div class="script-group-head"><h4>Images &amp; social</h4><p>Photos ready for every platform.</p></div>
+            <div class="script-grid">
+              <article class="script-card resource-card" data-resource-card data-category="code" data-search="python script social media resize instagram story facebook linkedin youtube crop photos pillow">
+                <span class="resource-kicker">PYTHON / IMAGES &AMP; SOCIAL</span>
+                <h5>Social media resizer</h5>
+                <p>Crops photos to Instagram, Story, Facebook, LinkedIn, X and YouTube sizes in one go.</p>
+                <p class="script-needs"><span>Needs</span> Pillow</p>
+                <code class="script-cmd">python social_resize.py photos/ --preset square story</code>
+                <a href="assets/resources/python/social_resize.py" download>Download social_resize.py</a>
+              </article>
+              <article class="script-card resource-card" data-resource-card data-category="code" data-search="python script watermark logo copyright photos protect pillow">
+                <span class="resource-kicker">PYTHON / IMAGES &AMP; SOCIAL</span>
+                <h5>Watermark photos</h5>
+                <p>Adds your name or logo to copies of your photos so they cannot be passed off as someone else's.</p>
+                <p class="script-needs"><span>Needs</span> Pillow</p>
+                <code class="script-cmd">python watermark.py photos/ --text &quot;© Your Co&quot;</code>
+                <a href="assets/resources/python/watermark.py" download>Download watermark.py</a>
+              </article>
+              <article class="script-card resource-card" data-resource-card data-category="code" data-search="python script contact sheet thumbnails overview photos client proof pdf pillow">
+                <span class="resource-kicker">PYTHON / IMAGES &AMP; SOCIAL</span>
+                <h5>Photo contact sheet</h5>
+                <p>Makes one numbered overview of a folder of photos as a JPG or an A4 PDF, ready to send to a client.</p>
+                <p class="script-needs"><span>Needs</span> Pillow</p>
+                <code class="script-cmd">python contact_sheet.py photos/ --pdf</code>
+                <a href="assets/resources/python/contact_sheet.py" download>Download contact_sheet.py</a>
+              </article>
+            </div>
+          </div>
         </div>
       </div>
     </section>

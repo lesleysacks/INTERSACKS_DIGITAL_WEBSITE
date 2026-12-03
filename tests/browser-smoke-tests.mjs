@@ -327,11 +327,11 @@ const resourceHub = await evaluate(`(() => {
     hasLiveStatus: Boolean(document.querySelector('[data-result-count][aria-live], [data-copy-toast][aria-live]'))
   };
 })()`);
-assert(resourceHub.cardCount >= 18, 'Resource Hub exposes at least 18 useful resources');
+assert(resourceHub.cardCount >= 33, 'Resource Hub exposes at least 33 useful resources');
 assert(resourceHub.sitemapMatches === 1, 'Resource Hub search isolates the sitemap automation');
 assert(resourceHub.brandCount >= 8 && resourceHub.brandOnly, 'Resource Hub brand filter shows only brand resources');
 assert(resourceHub.restoredCount === resourceHub.cardCount, 'Resource Hub reset restores every resource');
-assert(resourceHub.downloads === 5, 'Resource Hub provides three Python and two planning downloads');
+assert(resourceHub.downloads === 16, 'Resource Hub provides fourteen Python and two planning downloads');
 assert(resourceHub.copyControls >= 9 && resourceHub.hasLiveStatus, 'Resource Hub copy controls provide accessible status feedback');
 
 // Release 2: no loading screen or covering overlay; links are never delayed;

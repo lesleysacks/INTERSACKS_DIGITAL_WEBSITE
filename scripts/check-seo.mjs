@@ -20,7 +20,11 @@ const tools = [
   'assets/invoice_generator.html',
   'assets/quote_generator.html',
   'assets/job_card_generator.html',
-  'assets/whatsapp_order_builder.html'
+  'assets/whatsapp_order_builder.html',
+  'assets/business_calculators.html',
+  'assets/whatsapp_link_qr.html',
+  'assets/email_signature_card.html',
+  'assets/price_list_builder.html'
 ];
 const noindex = [
   'payments.html',
@@ -94,7 +98,7 @@ if (/Disallow:\s*\/\s*$/m.test(robots)) fail('robots.txt blocks the whole site')
 
 const sitemap = read('sitemap.xml');
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-if (locs.length !== 11) fail(`sitemap has ${locs.length} URLs`);
+if (locs.length !== 15) fail(`sitemap has ${locs.length} URLs`);
 if (!locs.includes('https://www.intersacks.co.za/privacy.html')) fail('sitemap is missing the privacy page');
 if (locs.some((loc) => loc.includes('payments.html') || loc.includes('404') || loc.includes('process.html'))) fail('sitemap includes a noindex page');
 const processStub = read('process.html');
