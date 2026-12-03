@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="Build a neat price list or service menu for your salon, café or trade business in minutes, then print it or save it as a PDF. Free and runs in your browser.">
+  <link rel="canonical" href="https://www.intersacks.co.za/assets/price_list_builder.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="InterSacks Digital"><meta property="og:locale" content="en_ZA">
+  <meta property="og:url" content="https://www.intersacks.co.za/assets/price_list_builder.html">
+  <meta property="og:title" content="Price List & Menu Builder | InterSacks Digital">
+  <meta property="og:description" content="Build a neat price list or service menu for your salon, café or trade business in minutes, then print it or save it as a PDF. Free and runs in your browser.">
+  <meta property="og:image" content="https://www.intersacks.co.za/images/business_card.jpeg">
+  <meta name="twitter:title" content="Price List & Menu Builder | InterSacks Digital">
+  <meta name="twitter:description" content="Build a neat price list or service menu for your salon, café or trade business in minutes, then print it or save it as a PDF. Free and runs in your browser.">
+  <meta name="twitter:image" content="https://www.intersacks.co.za/images/business_card.jpeg">
+  <meta name="theme-color" content="#081423">
+  <title>Price List & Menu Builder | InterSacks Digital</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="tools/tool-kit.css">
+  <style>
+    .presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .presets .button{padding:10px 12px}
+    .section-editor{margin-top:16px;padding:14px;background:#efefe9;border-left:3px solid var(--gold)}
+    .section-head{display:flex;gap:8px;align-items:end}
+    .section-head .field{flex:1}
+    .item-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) minmax(112px,.8fr) auto;gap:8px;align-items:center;margin-top:8px}
+    .item-labels{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) minmax(112px,.8fr) 74px;gap:8px;margin-top:12px}
+    .item-labels span{color:#4f5964;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
+    .add-row{margin-top:10px}
+
+    /* The printable page */
+    .paper{--pl-accent:#c8a15a;--pl-ink:#081423;--pl-soft:#f4eee1;--pl-head:'Georgia','Times New Roman',serif;background:#fff;color:var(--pl-ink);aspect-ratio:210/297;padding:8% 9%;overflow:hidden;box-shadow:0 14px 30px rgba(8,20,35,.18);container-type:inline-size;font-family:"Segoe UI",Arial,sans-serif}
+    .paper header{text-align:center;padding-bottom:3.5cqw;border-bottom:.4cqw solid var(--pl-accent)}
+    .paper .pl-kicker{margin:0 0 1.2cqw;color:var(--pl-accent-ink,var(--pl-accent));font-size:2.2cqw;font-weight:800;letter-spacing:.6cqw;text-transform:uppercase}
+    .paper .pl-business{margin:0;font:600 6.4cqw/1.1 var(--pl-head);overflow-wrap:anywhere}
+    .paper .pl-tagline{margin:1.6cqw 0 0;font-size:2.6cqw;color:#55606b}
+    .paper .pl-columns{columns:2;column-gap:6cqw;margin-top:4cqw}
+    .paper .pl-columns.single{columns:1}
+    .paper section{break-inside:avoid;margin:0 0 4cqw}
+    .paper h2{margin:0 0 1.6cqw;padding:1cqw 1.8cqw;background:var(--pl-soft);font:600 3.3cqw/1.2 var(--pl-head);color:var(--pl-ink)}
+    .paper .pl-item{display:grid;grid-template-columns:1fr auto;gap:0 2cqw;padding:1.1cqw 0;border-bottom:.15cqw dotted #c9c3b6}
+    .paper .pl-name{font-size:2.6cqw;font-weight:700;overflow-wrap:anywhere}
+    .paper .pl-price{font-size:2.6cqw;font-weight:800;white-space:nowrap;color:var(--pl-ink)}
+    .paper .pl-desc{grid-column:1/-1;font-size:2.1cqw;color:#5b6570;overflow-wrap:anywhere}
+    .paper footer{margin-top:2cqw;padding-top:2.6cqw;border-top:.2cqw solid #ddd;text-align:center;font-size:2.3cqw;color:#55606b}
+    .paper footer strong{color:var(--pl-ink)}
+    .paper.theme-green{--pl-accent:#2f7d5b;--pl-ink:#16302a;--pl-soft:#e4f1ea}
+    .paper.theme-terracotta{--pl-accent:#b5562f;--pl-ink:#3a2219;--pl-soft:#f8e8df}
+    .paper.theme-mono{--pl-accent:#111;--pl-ink:#111;--pl-soft:#efefef;--pl-head:"Segoe UI",Arial,sans-serif}
+    .paper.theme-pink{--pl-accent:#b0456b;--pl-ink:#3b1828;--pl-soft:#fbe7ee}
+    @media (max-width:680px){
+      .item-labels{display:none}
+      .item-row{grid-template-columns:1fr 1fr;padding:8px;background:#f8f8f6}
+      .item-row .field-desc{grid-column:1/-1;order:3}
+    }
+    @media print{
+      @page{size:A4;margin:0}
+      body{background:#fff}
+      .tool-shell>*:not(.tool-layout),.skip-link,.tool-layout>.panel:first-child,.preview-tools{display:none!important}
+      .tool-shell{width:auto;padding:0}
+      .tool-layout{display:block}
+      .tool-layout>.panel{border:0;padding:0;background:#fff;position:static}
+      .paper{width:210mm;height:297mm;aspect-ratio:auto;box-shadow:none;padding:16mm 18mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#pl-form">Skip to the price list editor</a>
+  <main class="tool-shell">
+    <nav class="tool-nav" aria-label="Price list builder navigation">
+      <a class="brand" href="../index.html" aria-label="InterSacks Digital home page">
+        <span class="brand-mark" aria-hidden="true">iS</span>
+        <span class="brand-name">INTERSACKS <small>DIGITAL</small></span>
+      </a>
+      <div class="tool-nav-links"><a class="back-link" href="../privacy.html">Privacy</a><a class="back-link" href="../resources.html#browser-tools">All free tools ↑</a></div>
+    </nav>
+
+    <header class="tool-heading">
+      <div>
+        <p class="eyebrow">Free business tool</p>
+        <h1>Price list &amp; <em>menu builder.</em></h1>
+      </div>
+      <p class="tool-intro">Start from a salon, trades or café example, change the prices, and print it for your counter or save it as a PDF to share on WhatsApp.</p>
+    </header>
+
+    <noscript><p class="privacy-notice">JavaScript is needed to build the price list. Nothing you type is uploaded or stored.</p></noscript>
+
+    <div class="tool-layout">
+      <section class="panel" aria-labelledby="form-title">
+        <h2 id="form-title">Edit your price list</h2>
+        <p class="privacy-notice">Your price list stays in this browser tab. Nothing is uploaded, so save it as a PDF before you close the page.</p>
+        <form id="pl-form" novalidate>
+          <fieldset>
+            <legend>Start from an example</legend>
+            <div class="presets" id="presets">
+              <button class="button button-secondary" type="button" data-preset="salon">Hair salon</button>
+              <button class="button button-secondary" type="button" data-preset="trades">Trades &amp; repairs</button>
+              <button class="button button-secondary" type="button" data-preset="cafe">Café menu</button>
+              <button class="button button-secondary" type="button" data-preset="blank">Start blank</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Heading</legend>
+            <div class="form-grid">
+              <div class="field"><label for="pl-business">Business name</label><input id="pl-business" type="text" maxlength="60" data-key="business"></div>
+              <div class="field"><label for="pl-kicker">Small title above it</label><input id="pl-kicker" type="text" maxlength="40" data-key="kicker"></div>
+              <div class="field field-wide"><label for="pl-tagline">Tagline (optional)</label><input id="pl-tagline" type="text" maxlength="100" data-key="tagline"></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Footer</legend>
+            <div class="form-grid">
+              <div class="field"><label for="pl-contact">Bookings / contact</label><input id="pl-contact" type="text" maxlength="80" data-key="contact"></div>
+              <div class="field"><label for="pl-note">Small print</label><input id="pl-note" type="text" maxlength="120" data-key="note"></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Look</legend>
+            <div class="form-grid">
+              <div class="field"><label for="pl-theme">Colour theme</label><select id="pl-theme" data-key="theme"><option value="navy">Navy &amp; gold</option><option value="green">Fresh green</option><option value="terracotta">Terracotta</option><option value="pink">Berry pink</option><option value="mono">Black &amp; white</option></select></div>
+              <div class="field"><label for="pl-cols">Layout</label><select id="pl-cols" data-key="cols"><option value="2">Two columns</option><option value="1">One column</option></select></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Sections and prices</legend>
+            <p class="help-text">Prices are free text, so “From R350” or “R45 / R55” both work.</p>
+            <div id="sections"></div>
+            <button class="button button-primary add-row" type="button" id="add-section">+ Add a section</button>
+          </fieldset>
+        </form>
+      </section>
+
+      <section class="panel panel-white sticky" aria-labelledby="preview-title">
+        <div class="preview-tools">
+          <h2 id="preview-title">Preview</h2>
+          <p class="panel-lede">A4 portrait. In the print window choose “Save as PDF” to get a file you can send.</p>
+          <div class="button-row" style="margin:0 0 18px"><button class="button button-dark" type="button" id="print-list">Print or save as PDF</button></div>
+          <p class="status" id="status" role="status"></p>
+        </div>
+        <article class="paper" id="paper" aria-label="Price list preview"></article>
+      </section>
+    </div>
+
+    <footer class="tool-footer"><span>Free tool by InterSacks Digital, Paarl</span><span>Your list is never stored</span><a href="../contact.html">Want online booking instead? Get in touch</a></footer>
+  </main>
+  <script src="../js/analytics.js" defer></script>
+  <script src="tools/tool-kit.js" defer></script>
+  <script src="tools/price-list.js" defer></script>
+</body>
+</html>

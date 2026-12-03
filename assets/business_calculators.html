@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="Free South African business calculators: add or remove 15% VAT, work out markup and margin, and find the hourly rate you need to charge. Runs in your browser.">
+  <link rel="canonical" href="https://www.intersacks.co.za/assets/business_calculators.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="InterSacks Digital"><meta property="og:locale" content="en_ZA">
+  <meta property="og:url" content="https://www.intersacks.co.za/assets/business_calculators.html">
+  <meta property="og:title" content="VAT, Margin & Hourly Rate Calculators | InterSacks Digital">
+  <meta property="og:description" content="Free South African business calculators: add or remove 15% VAT, work out markup and margin, and find the hourly rate you need to charge. Runs in your browser.">
+  <meta property="og:image" content="https://www.intersacks.co.za/images/business_card.jpeg">
+  <meta name="twitter:title" content="VAT, Margin & Hourly Rate Calculators | InterSacks Digital">
+  <meta name="twitter:description" content="Free South African business calculators: add or remove 15% VAT, work out markup and margin, and find the hourly rate you need to charge. Runs in your browser.">
+  <meta name="twitter:image" content="https://www.intersacks.co.za/images/business_card.jpeg">
+  <meta name="theme-color" content="#081423">
+  <title>VAT, Margin & Hourly Rate Calculators | InterSacks Digital</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="tools/tool-kit.css">
+</head>
+<body>
+  <a class="skip-link" href="#calculators">Skip to the calculators</a>
+  <main class="tool-shell">
+    <nav class="tool-nav" aria-label="Calculator navigation">
+      <a class="brand" href="../index.html" aria-label="InterSacks Digital home page">
+        <span class="brand-mark" aria-hidden="true">iS</span>
+        <span class="brand-name">INTERSACKS <small>DIGITAL</small></span>
+      </a>
+      <div class="tool-nav-links"><a class="back-link" href="../privacy.html">Privacy</a><a class="back-link" href="../resources.html#browser-tools">All free tools ↑</a></div>
+    </nav>
+
+    <header class="tool-heading">
+      <div>
+        <p class="eyebrow">Free business tool</p>
+        <h1>Business <em>calculators.</em></h1>
+      </div>
+      <p class="tool-intro">Three quick sums every small business does: VAT at 15%, markup versus margin, and the hourly rate you actually need to charge. Numbers update as you type.</p>
+    </header>
+
+    <noscript><p class="privacy-notice">JavaScript is needed to run the calculators. Nothing you type is uploaded or stored.</p></noscript>
+
+    <div id="calculators">
+      <div class="tabs" role="tablist" aria-label="Choose a calculator">
+        <button class="tab" type="button" role="tab" id="tab-vat" aria-controls="panel-vat" aria-selected="true">VAT 15%</button>
+        <button class="tab" type="button" role="tab" id="tab-margin" aria-controls="panel-margin" aria-selected="false" tabindex="-1">Markup &amp; margin</button>
+        <button class="tab" type="button" role="tab" id="tab-rate" aria-controls="panel-rate" aria-selected="false" tabindex="-1">Hourly rate</button>
+      </div>
+
+      <!-- VAT -->
+      <section class="tool-layout" role="tabpanel" id="panel-vat" aria-labelledby="tab-vat">
+        <div class="panel">
+          <h2>VAT calculator</h2>
+          <p class="panel-lede">Add VAT to a price, or take it out of a price that already includes it.</p>
+          <p class="privacy-notice">Everything is worked out in your browser. Nothing you type is sent or saved.</p>
+          <form data-calc="vat" novalidate>
+            <div class="form-grid">
+              <div class="field field-wide"><label for="vat-amount">Amount</label><div class="input-prefix"><span aria-hidden="true">R</span><input id="vat-amount" type="number" inputmode="decimal" min="0" step="0.01" value="1000"></div></div>
+              <div class="field">
+                <span class="label" id="vat-mode-label">This amount is</span>
+                <div role="radiogroup" aria-labelledby="vat-mode-label">
+                  <label class="check"><input type="radio" name="vat-mode" value="add" checked> Excluding VAT (add VAT)</label>
+                  <label class="check"><input type="radio" name="vat-mode" value="remove"> Including VAT (remove VAT)</label>
+                </div>
+              </div>
+              <div class="field"><label for="vat-rate">VAT rate (%)</label><input id="vat-rate" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="15"><p class="help-text">South Africa's standard rate is 15%.</p></div>
+            </div>
+          </form>
+        </div>
+        <div class="panel panel-white sticky" aria-live="polite">
+          <h2>Result</h2>
+          <div class="results">
+            <div class="result is-main"><span>Price including VAT</span><output id="vat-incl">R 0,00</output></div>
+            <div class="result"><span>Price excluding VAT</span><output id="vat-excl">R 0,00</output></div>
+            <div class="result"><span>VAT amount</span><output id="vat-vat">R 0,00</output></div>
+          </div>
+          <div class="button-row"><button class="button button-dark" type="button" data-copy-result="vat">Copy result</button></div>
+          <p class="status" data-status="vat" role="status"></p>
+        </div>
+      </section>
+
+      <!-- Markup & margin -->
+      <section class="tool-layout" role="tabpanel" id="panel-margin" aria-labelledby="tab-margin" hidden>
+        <div class="panel">
+          <h2>Markup &amp; margin</h2>
+          <p class="panel-lede">Markup is profit as a share of cost. Margin is profit as a share of the selling price. A 50% markup is only a 33% margin.</p>
+          <form data-calc="margin" novalidate>
+            <fieldset>
+              <legend>What does it cost and what do you sell it for?</legend>
+              <div class="form-grid">
+                <div class="field"><label for="m-cost">Your cost (excl. VAT)</label><div class="input-prefix"><span aria-hidden="true">R</span><input id="m-cost" type="number" inputmode="decimal" min="0" step="0.01" value="200"></div></div>
+                <div class="field"><label for="m-price">Selling price (excl. VAT)</label><div class="input-prefix"><span aria-hidden="true">R</span><input id="m-price" type="number" inputmode="decimal" min="0" step="0.01" value="300"></div></div>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Or: what price gives me a target?</legend>
+              <div class="form-grid">
+                <div class="field"><label for="m-target-margin">Target margin (%)</label><input id="m-target-margin" type="number" inputmode="decimal" min="0" max="99.9" step="0.1" value="40"></div>
+                <div class="field"><label for="m-target-markup">Target markup (%)</label><input id="m-target-markup" type="number" inputmode="decimal" min="0" step="0.1" value="50"></div>
+              </div>
+            </fieldset>
+          </form>
+        </div>
+        <div class="panel panel-white sticky" aria-live="polite">
+          <h2>Result</h2>
+          <div class="results">
+            <div class="result is-main"><span>Profit per sale</span><output id="m-profit">R 0,00</output><small id="m-profit-vat"></small></div>
+            <div class="result"><span>Markup</span><output id="m-markup">0%</output></div>
+            <div class="result"><span>Margin</span><output id="m-margin">0%</output></div>
+            <div class="result"><span>Price for target margin</span><output id="m-price-margin">R 0,00</output></div>
+            <div class="result"><span>Price for target markup</span><output id="m-price-markup">R 0,00</output></div>
+          </div>
+          <div class="button-row"><button class="button button-dark" type="button" data-copy-result="margin">Copy result</button></div>
+          <p class="status" data-status="margin" role="status"></p>
+        </div>
+      </section>
+
+      <!-- Hourly rate -->
+      <section class="tool-layout" role="tabpanel" id="panel-rate" aria-labelledby="tab-rate" hidden>
+        <div class="panel">
+          <h2>Hourly rate</h2>
+          <p class="panel-lede">Work backwards from what you want to take home. Most freelancers bill far fewer hours than they work, so be honest about billable hours.</p>
+          <form data-calc="rate" novalidate>
+            <div class="form-grid">
+              <div class="field"><label for="r-takehome">Monthly take-home you want</label><div class="input-prefix"><span aria-hidden="true">R</span><input id="r-takehome" type="number" inputmode="decimal" min="0" step="100" value="30000"></div></div>
+              <div class="field"><label for="r-costs">Monthly business costs</label><div class="input-prefix"><span aria-hidden="true">R</span><input id="r-costs" type="number" inputmode="decimal" min="0" step="100" value="6000"></div><p class="help-text">Software, data, fuel, insurance, accountant, equipment.</p></div>
+              <div class="field"><label for="r-tax">Set aside for tax (%)</label><input id="r-tax" type="number" inputmode="decimal" min="0" max="60" step="1" value="25"><p class="help-text">A rough planning figure. Ask your accountant for yours.</p></div>
+              <div class="field"><label for="r-hours">Billable hours per week</label><input id="r-hours" type="number" inputmode="decimal" min="1" max="80" step="1" value="25"></div>
+              <div class="field"><label for="r-weeks">Weeks off per year</label><input id="r-weeks" type="number" inputmode="decimal" min="0" max="40" step="1" value="6"><p class="help-text">Leave, public holidays and sick days.</p></div>
+              <div class="field"><span class="label">VAT</span><label class="check"><input id="r-vat" type="checkbox"> I'm VAT registered (show rate incl. 15%)</label></div>
+            </div>
+          </form>
+        </div>
+        <div class="panel panel-white sticky" aria-live="polite">
+          <h2>Result</h2>
+          <div class="results">
+            <div class="result is-main"><span>Charge at least, per hour</span><output id="r-rate">R 0,00</output><small id="r-rate-vat"></small></div>
+            <div class="result"><span>Per 8-hour day</span><output id="r-day">R 0,00</output></div>
+            <div class="result"><span>Bill per month (average)</span><output id="r-month">R 0,00</output></div>
+            <div class="result"><span>Billable hours a year</span><output id="r-yearhours">0</output></div>
+            <div class="result"><span>Turnover needed a year</span><output id="r-year">R 0,00</output></div>
+          </div>
+          <div class="button-row"><button class="button button-dark" type="button" data-copy-result="rate">Copy result</button></div>
+          <p class="status" data-status="rate" role="status"></p>
+        </div>
+      </section>
+    </div>
+
+    <footer class="tool-footer"><span>Free tool by InterSacks Digital, Paarl</span><span>Estimates only. Not tax or financial advice.</span><a href="../contact.html">Need a custom tool? Get in touch</a></footer>
+  </main>
+  <script src="../js/analytics.js" defer></script>
+  <script src="tools/tool-kit.js" defer></script>
+  <script src="tools/calculators.js" defer></script>
+</body>
+</html>

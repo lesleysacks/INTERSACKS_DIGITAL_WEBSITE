@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="Free email signature and business card maker. Type your details once, copy a clean signature into Gmail or Outlook and print a sheet of matching business cards.">
+  <link rel="canonical" href="https://www.intersacks.co.za/assets/email_signature_card.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="InterSacks Digital"><meta property="og:locale" content="en_ZA">
+  <meta property="og:url" content="https://www.intersacks.co.za/assets/email_signature_card.html">
+  <meta property="og:title" content="Email Signature & Business Card Maker | InterSacks Digital">
+  <meta property="og:description" content="Free email signature and business card maker. Type your details once, copy a clean signature into Gmail or Outlook and print a sheet of matching business cards.">
+  <meta property="og:image" content="https://www.intersacks.co.za/images/business_card.jpeg">
+  <meta name="twitter:title" content="Email Signature & Business Card Maker | InterSacks Digital">
+  <meta name="twitter:description" content="Free email signature and business card maker. Type your details once, copy a clean signature into Gmail or Outlook and print a sheet of matching business cards.">
+  <meta name="twitter:image" content="https://www.intersacks.co.za/images/business_card.jpeg">
+  <meta name="theme-color" content="#081423">
+  <title>Email Signature & Business Card Maker | InterSacks Digital</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="tools/tool-kit.css">
+  <style>
+    .sig-preview{padding:22px;background:#fff;border:1px solid #d8d8d3;overflow-x:auto}
+    .sig-mail{margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid #ecece7;color:#6b737b;font-size:13px}
+    .preview-block+.preview-block{margin-top:28px;padding-top:22px;border-top:1px solid #d8d8d3}
+    .preview-block h3{margin:0 0 12px;color:var(--gold-dark);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .card{--accent:#c8a15a;--card-bg:#081423;position:relative;aspect-ratio:85/55;overflow:hidden;border-radius:6px;box-shadow:0 10px 22px rgba(8,20,35,.18);font-family:var(--font);container-type:inline-size}
+    .card-front{background:var(--card-bg);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:9% 8%}
+    .card-front::before{content:"";position:absolute;left:8cqw;top:9cqw;width:12cqw;height:1.4cqw;background:var(--accent)}
+    .card-front .c-business{position:absolute;left:8cqw;top:13cqw;right:8cqw;margin:0;font:600 6.6cqw/1.1 var(--serif);color:var(--accent);overflow-wrap:anywhere}
+    .card-front .c-name{margin:0;font-size:8cqw;font-weight:700;line-height:1.1;overflow-wrap:anywhere}
+    .card-front .c-role{margin:1.4cqw 0 0;font-size:4.4cqw;letter-spacing:.3cqw;text-transform:uppercase;opacity:.85}
+    .card-back{background:#fff;color:#14202d;display:grid;grid-template-columns:1fr auto;gap:4cqw;align-items:center;padding:7% 8%;border-top:5px solid var(--accent)}
+    .card-back>*{min-width:0}
+    .card-back ul{list-style:none;margin:0;padding:0;font-size:4.2cqw;line-height:1.6}
+    .card-back li{display:flex;gap:1.6cqw;overflow-wrap:anywhere}
+    .card-back li span{min-width:0}
+    .card-back li b{display:inline-block;min-width:5cqw;color:var(--accent-ink,#755216)}
+    .card-back canvas{width:24cqw;height:24cqw;image-rendering:pixelated}
+    .card-back .c-area{margin-top:2cqw;color:#5b6570;font-size:3.8cqw}
+    .print-sheet{display:none}
+    @media (max-width:520px){.cards{grid-template-columns:1fr}}
+    @media print{
+      @page{size:A4;margin:11mm 20mm}
+      body{background:#fff}
+      .tool-shell,.skip-link{display:none!important}
+      .print-sheet{display:block}
+      .print-page{display:grid;grid-template-columns:repeat(2,85mm);grid-auto-rows:55mm;gap:0;justify-content:center;break-after:page}
+      .print-page:last-child{break-after:auto}
+      .print-page .card{border-radius:0;box-shadow:none;width:85mm;height:55mm;aspect-ratio:auto;outline:.2mm dashed #bbb;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#sig-form">Skip to your details</a>
+  <main class="tool-shell">
+    <nav class="tool-nav" aria-label="Signature maker navigation">
+      <a class="brand" href="../index.html" aria-label="InterSacks Digital home page">
+        <span class="brand-mark" aria-hidden="true">iS</span>
+        <span class="brand-name">INTERSACKS <small>DIGITAL</small></span>
+      </a>
+      <div class="tool-nav-links"><a class="back-link" href="../privacy.html">Privacy</a><a class="back-link" href="../resources.html#browser-tools">All free tools ↑</a></div>
+    </nav>
+
+    <header class="tool-heading">
+      <div>
+        <p class="eyebrow">Free business tool</p>
+        <h1>Email signature &amp; <em>business card.</em></h1>
+      </div>
+      <p class="tool-intro">Type your details once. Copy a tidy signature into Gmail or Outlook, and print a sheet of ten matching business cards (85 × 55 mm) at home or at a print shop.</p>
+    </header>
+
+    <noscript><p class="privacy-notice">JavaScript is needed to build the signature and cards. Nothing you type is uploaded or stored.</p></noscript>
+
+    <div class="tool-layout">
+      <section class="panel" aria-labelledby="form-title">
+        <h2 id="form-title">Your details</h2>
+        <p class="privacy-notice">Your details stay in this browser tab. Nothing is uploaded, and it is all cleared when you close the page.</p>
+        <form id="sig-form" novalidate>
+          <fieldset>
+            <legend>You and your business</legend>
+            <div class="form-grid">
+              <div class="field"><label for="s-name">Full name</label><input id="s-name" type="text" maxlength="60" autocomplete="name" value="Thandi Mokoena"></div>
+              <div class="field"><label for="s-role">Role</label><input id="s-role" type="text" maxlength="60" autocomplete="organization-title" value="Owner &amp; Head Stylist"></div>
+              <div class="field field-wide"><label for="s-business">Business name</label><input id="s-business" type="text" maxlength="60" autocomplete="organization" value="Fern &amp; Fringe Hair Studio"></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>How to reach you</legend>
+            <div class="form-grid">
+              <div class="field"><label for="s-phone">Phone or WhatsApp</label><input id="s-phone" type="tel" maxlength="24" autocomplete="tel" value="082 123 4567"></div>
+              <div class="field"><label for="s-email">Email</label><input id="s-email" type="email" maxlength="80" autocomplete="email" value="hello@example.co.za"></div>
+              <div class="field"><label for="s-web">Website</label><input id="s-web" type="url" maxlength="80" autocomplete="url" value="www.example.co.za"></div>
+              <div class="field"><label for="s-area">Area or address (optional)</label><input id="s-area" type="text" maxlength="80" value="Paarl, Western Cape"></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Look</legend>
+            <div class="form-grid three">
+              <div class="field"><label for="s-accent">Accent colour</label><input id="s-accent" type="color" value="#c8a15a"></div>
+              <div class="field"><label for="s-dark">Card background</label><input id="s-dark" type="color" value="#081423"></div>
+              <div class="field"><span class="label">Card back</span><label class="check"><input id="s-qr" type="checkbox" checked> QR code to your website</label></div>
+            </div>
+          </fieldset>
+        </form>
+      </section>
+
+      <section class="panel panel-white sticky" aria-labelledby="preview-title">
+        <h2 id="preview-title">Preview</h2>
+        <div class="preview-block">
+          <h3>Email signature</h3>
+          <div class="sig-preview">
+            <p class="sig-mail" aria-hidden="true">Kind regards,</p>
+            <div id="sig-out"></div>
+          </div>
+          <div class="button-row">
+            <button class="button button-primary" type="button" id="copy-sig">Copy signature</button>
+            <button class="button button-secondary" type="button" id="copy-html">Copy HTML code</button>
+          </div>
+          <p class="help-text">Gmail: Settings → See all settings → Signature, then paste. Outlook: Settings → Mail → Compose and reply, then paste.</p>
+        </div>
+        <div class="preview-block">
+          <h3>Business card</h3>
+          <div class="cards" id="card-preview"></div>
+          <div class="button-row"><button class="button button-dark" type="button" id="print-cards">Print 10 cards (A4)</button></div>
+          <p class="help-text">Page 1 prints the fronts and page 2 the backs. Print at 100% (“actual size”) on 300 gsm card, then cut on the dashed lines.</p>
+        </div>
+        <p class="status" id="status" role="status"></p>
+      </section>
+    </div>
+
+    <footer class="tool-footer"><span>Free tool by InterSacks Digital, Paarl</span><span>Your details are never stored</span><a href="../contact.html">Need a full brand kit? Get in touch</a></footer>
+  </main>
+  <div class="print-sheet" id="print-sheet" aria-hidden="true"></div>
+  <script src="../js/analytics.js" defer></script>
+  <script src="vendor/qrcode.js" defer></script>
+  <script src="tools/tool-kit.js" defer></script>
+  <script src="tools/signature-card.js" defer></script>
+</body>
+</html>

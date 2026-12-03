@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="Make a free WhatsApp click-to-chat link and QR code for your business. South African numbers are converted for you. Download the QR as PNG or SVG.">
+  <link rel="canonical" href="https://www.intersacks.co.za/assets/whatsapp_link_qr.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="InterSacks Digital"><meta property="og:locale" content="en_ZA">
+  <meta property="og:url" content="https://www.intersacks.co.za/assets/whatsapp_link_qr.html">
+  <meta property="og:title" content="WhatsApp Link & QR Code Maker | InterSacks Digital">
+  <meta property="og:description" content="Make a free WhatsApp click-to-chat link and QR code for your business. South African numbers are converted for you. Download the QR as PNG or SVG.">
+  <meta property="og:image" content="https://www.intersacks.co.za/images/business_card.jpeg">
+  <meta name="twitter:title" content="WhatsApp Link & QR Code Maker | InterSacks Digital">
+  <meta name="twitter:description" content="Make a free WhatsApp click-to-chat link and QR code for your business. South African numbers are converted for you. Download the QR as PNG or SVG.">
+  <meta name="twitter:image" content="https://www.intersacks.co.za/images/business_card.jpeg">
+  <meta name="theme-color" content="#081423">
+  <title>WhatsApp Link & QR Code Maker | InterSacks Digital</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="tools/tool-kit.css">
+  <style>
+    .qr-frame{display:grid;place-items:center;padding:22px;background:#f0f0ec;border:1px dashed #c8c9c4;min-height:300px}
+    .qr-frame canvas{width:min(100%,280px);height:auto;image-rendering:pixelated;background:#fff;box-shadow:0 10px 24px rgba(8,20,35,.12)}
+    .qr-caption{margin:12px 0 0;text-align:center;font-weight:700;color:var(--navy)}
+    .link-out{display:flex;gap:0;margin-top:6px}
+    .link-out input{font-family:Consolas,"Courier New",monospace;font-size:13px}
+    .mode-switch{display:flex;flex-wrap:wrap;gap:8px 18px}
+    .tip{margin:18px 0 0;padding:12px 14px;background:#f4eee1;border-left:3px solid var(--gold);color:#4f4a3e;font-size:13px}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#qr-form">Skip to the link maker</a>
+  <main class="tool-shell">
+    <nav class="tool-nav" aria-label="QR maker navigation">
+      <a class="brand" href="../index.html" aria-label="InterSacks Digital home page">
+        <span class="brand-mark" aria-hidden="true">iS</span>
+        <span class="brand-name">INTERSACKS <small>DIGITAL</small></span>
+      </a>
+      <div class="tool-nav-links"><a class="back-link" href="../privacy.html">Privacy</a><a class="back-link" href="../resources.html#browser-tools">All free tools ↑</a></div>
+    </nav>
+
+    <header class="tool-heading">
+      <div>
+        <p class="eyebrow">Free business tool</p>
+        <h1>WhatsApp link &amp; <em>QR code.</em></h1>
+      </div>
+      <p class="tool-intro">Make a click-to-chat link for your website, email signature or Instagram bio, and a QR code for your shop counter, flyers or business cards.</p>
+    </header>
+
+    <noscript><p class="privacy-notice">JavaScript is needed to build the link and draw the QR code. Nothing you type is uploaded or stored.</p></noscript>
+
+    <div class="tool-layout">
+      <section class="panel" aria-labelledby="form-title">
+        <h2 id="form-title">Your details</h2>
+        <p class="privacy-notice">The link and QR code are made in your browser. Nothing is sent to InterSacks Digital or WhatsApp until someone scans or taps the link.</p>
+        <form id="qr-form" novalidate>
+          <fieldset>
+            <legend>What should the QR code open?</legend>
+            <div class="mode-switch" role="radiogroup" aria-label="QR code type">
+              <label class="check"><input type="radio" name="mode" value="whatsapp" checked> A WhatsApp chat</label>
+              <label class="check"><input type="radio" name="mode" value="url"> A website or any link</label>
+            </div>
+          </fieldset>
+          <fieldset data-mode="whatsapp">
+            <legend>WhatsApp chat</legend>
+            <div class="form-grid">
+              <div class="field field-wide"><label for="wa-number">WhatsApp number</label><input id="wa-number" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" value="082 123 4567" aria-describedby="wa-number-help"><p class="help-text" id="wa-number-help">South African numbers like 082 123 4567 become 27821234567. For other countries, start with + and the country code.</p></div>
+              <div class="field field-wide"><label for="wa-message">Message that is typed for them (optional)</label><textarea id="wa-message" maxlength="500">Hi! I found you online and would like to ask about…</textarea><p class="help-text">They can still change it before sending.</p></div>
+            </div>
+          </fieldset>
+          <fieldset data-mode="url" hidden>
+            <legend>Website or link</legend>
+            <div class="form-grid">
+              <div class="field field-wide"><label for="url-input">Web address</label><input id="url-input" type="url" inputmode="url" maxlength="600" value="https://www.example.co.za/menu" aria-describedby="url-help"><p class="help-text" id="url-help">For example your menu, Google review page, price list or booking page.</p></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>QR code look</legend>
+            <div class="form-grid three">
+              <div class="field"><label for="qr-colour">Colour</label><input id="qr-colour" type="color" value="#081423"></div>
+              <div class="field"><label for="qr-size">Download size</label><select id="qr-size"><option value="512">512 px (screens)</option><option value="1024" selected>1024 px (print)</option><option value="2048">2048 px (large print)</option></select></div>
+              <div class="field"><label for="qr-caption">Caption under it (optional)</label><input id="qr-caption" type="text" maxlength="40" value="Chat to us on WhatsApp"></div>
+            </div>
+          </fieldset>
+        </form>
+      </section>
+
+      <section class="panel panel-white sticky" aria-labelledby="result-title">
+        <h2 id="result-title">Your link &amp; QR code</h2>
+        <label class="label" for="link-out">Link</label>
+        <div class="link-out"><input id="link-out" type="text" readonly value=""></div>
+        <div class="button-row">
+          <button class="button button-dark" type="button" id="copy-link">Copy link</button>
+          <a class="button button-whatsapp" id="test-link" href="https://wa.me/" target="_blank" rel="noopener">Test the link ↗</a>
+        </div>
+        <p class="status" id="status" role="status"></p>
+        <div class="qr-frame">
+          <div>
+            <canvas id="qr-canvas" width="296" height="296" role="img" aria-label="QR code preview"></canvas>
+            <p class="qr-caption" id="qr-caption-out"></p>
+          </div>
+        </div>
+        <div class="button-row">
+          <button class="button button-primary" type="button" id="download-png">Download PNG</button>
+          <button class="button button-secondary" type="button" id="download-svg">Download SVG</button>
+        </div>
+        <p class="tip"><strong>Tip:</strong> scan the code with your own phone before you print. Print it at least 2&nbsp;cm wide, dark on a light background.</p>
+      </section>
+    </div>
+
+    <footer class="tool-footer"><span>Free tool by InterSacks Digital, Paarl</span><span>QR code is a registered trademark of DENSO WAVE INCORPORATED</span><a href="../contact.html">Want WhatsApp on your website? Get in touch</a></footer>
+  </main>
+  <script src="../js/analytics.js" defer></script>
+  <script src="vendor/qrcode.js" defer></script>
+  <script src="tools/tool-kit.js" defer></script>
+  <script src="tools/whatsapp-qr.js" defer></script>
+</body>
+</html>
