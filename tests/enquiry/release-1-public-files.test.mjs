@@ -12,6 +12,14 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const read = (file) => readFileSync(root + file, 'utf8');
 const SITE_PAGES = ['index.html', 'about.html', 'services.html', 'work.html', 'resources.html', 'contact.html', 'privacy.html', 'payments.html', '404.html'];
+// Pages that load Google AdSense. The contact form, payments notice and 404 page stay ad-free.
+const AD_PAGES = ['index.html', 'about.html', 'services.html', 'work.html', 'resources.html', 'privacy.html'];
+const ADSENSE_SRC = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8290060782150984';
+const ADSENSE_HOSTS = 'https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.google.co.za https://*.gstatic.com https://*.googleadservices.com https://*.adtrafficquality.google';
+
+test('ads.txt authorises only the InterSacks AdSense publisher', () => {
+  assert.equal(read('ads.txt'), 'google.com, pub-8290060782150984, DIRECT, f08c47fec0942fa0\n');
+});
 
 // GitHub Pages publishes every tracked file except dot-files (Jekyll default).
 function publishedFiles() {
@@ -96,11 +104,20 @@ test('site pages carry one CSP that keeps the enquiry form unrestricted and bloc
     const metas = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/g) || [];
     assert.equal(metas.length, 1, page);
     const policy = /content="([^"]+)"/.exec(metas[0])[1];
-    assert.match(policy, /script-src 'self' https:\/\/\*\.googletagmanager\.com;/, page);
+    if (AD_PAGES.includes(page)) {
+      // AdSense pages: Google's ad hosts are added, and frames are allowed only from them.
+      assert.match(policy, new RegExp(`script-src 'self' https://\\*\\.googletagmanager\\.com ${ADSENSE_HOSTS.replace(/[.*]/g, '\\$&')};`), page);
+      assert.match(policy, /frame-src https:\/\/\*\.googlesyndication\.com https:\/\/\*\.doubleclick\.net https:\/\/\*\.google\.com https:\/\/\*\.google\.co\.za https:\/\/\*\.adtrafficquality\.google;/, page);
+      assert.match(html, new RegExp(`<script async src="${ADSENSE_SRC.replace(/[.?]/g, '\\$&')}" crossorigin="anonymous"></script>`), page);
+    } else {
+      assert.match(policy, /script-src 'self' https:\/\/\*\.googletagmanager\.com;/, page);
+      assert.doesNotMatch(policy, /frame-src/, page);
+      assert.equal(html.includes('adsbygoogle'), false, `${page} must not load AdSense`);
+    }
     assert.doesNotMatch(policy, /script-src[^;]*'unsafe-(inline|eval)'/, page);
     assert.match(policy, /object-src 'none'/, page);
     assert.match(policy, /base-uri 'self'/, page);
-    assert.doesNotMatch(policy, /form-action|frame-src|default-src|child-src|navigate-to/, page);
+    assert.doesNotMatch(policy, /form-action|default-src|child-src|navigate-to/, page);
     assert.match(html, /<meta name="referrer" content="strict-origin-when-cross-origin">/, page);
     assert.doesNotMatch(html, /\son[a-z]+="/i, `${page} has an inline event handler`);
     assert.equal(/<script(?![^>]*(\bsrc=|type="application\/ld\+json"))[^>]*>/i.test(html), false, `${page} has an inline script`);
